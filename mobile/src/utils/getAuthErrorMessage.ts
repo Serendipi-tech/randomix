@@ -6,6 +6,11 @@ const CODE_TO_KEY: Record<string, string> = {
   INVALID_CREDENTIALS: 'errors:invalidCredentials',
   INVALID_GOOGLE_TOKEN: 'errors:invalidGoogleToken',
   INVALID_OTP: 'errors:invalidOtp',
+  WEAK_PASSWORD: 'errors:weakPassword',
+  USERNAME_TOO_SHORT: 'errors:usernameTooShort',
+  TOO_MANY_ATTEMPTS: 'errors:tooManyAttempts',
+  RATE_LIMITED: 'errors:rateLimited',
+  EMAIL_TAKEN: 'errors:emailTaken',
 };
 
 export function getAuthErrorMessage(error: unknown, t: TFunction): string {

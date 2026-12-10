@@ -7,6 +7,7 @@ import { getDatamodel } from './generated/pothos-types';
 
 export interface Context {
   userId: string | null;
+  ip: string;
 }
 
 // Il pooler Supabase sulla 5432 è in session mode: accetta 15 client in tutto e li tiene occupati per

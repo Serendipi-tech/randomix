@@ -64,6 +64,7 @@ export const ModelName = {
   Membership: 'Membership',
   Notification: 'Notification',
   Payment: 'Payment',
+  RateLimitHit: 'RateLimitHit',
   Rating: 'Rating',
   Report: 'Report',
   Subscription: 'Subscription',
@@ -281,6 +282,16 @@ export const PaymentScalarFieldEnum = {
 export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
 
 
+export const RateLimitHitScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  windowStart: 'windowStart',
+  count: 'count'
+} as const
+
+export type RateLimitHitScalarFieldEnum = (typeof RateLimitHitScalarFieldEnum)[keyof typeof RateLimitHitScalarFieldEnum]
+
+
 export const RatingScalarFieldEnum = {
   id: 'id',
   value: 'value',
@@ -347,9 +358,11 @@ export const UserScalarFieldEnum = {
   passwordHash: 'passwordHash',
   resetPasswordToken: 'resetPasswordToken',
   resetPasswordTokenExpiry: 'resetPasswordTokenExpiry',
+  resetPasswordAttempts: 'resetPasswordAttempts',
   pendingEmail: 'pendingEmail',
   emailChangeToken: 'emailChangeToken',
   emailChangeTokenExpiry: 'emailChangeTokenExpiry',
+  emailChangeAttempts: 'emailChangeAttempts',
   avatarUrl: 'avatarUrl',
   language: 'language',
   role: 'role',

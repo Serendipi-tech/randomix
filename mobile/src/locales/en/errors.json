@@ -3,5 +3,10 @@
   "invalidCredentials": "Invalid email or password.",
   "invalidGoogleToken": "Couldn't sign in with Google.",
   "invalidOtp": "Invalid or expired code.",
+  "weakPassword": "Password must be at least 8 characters.",
+  "usernameTooShort": "Username must be at least 3 characters.",
+  "tooManyAttempts": "Too many wrong attempts. Request a new code.",
+  "rateLimited": "Too many requests. Please wait a bit and try again.",
+  "emailTaken": "This email is already in use.",
   "generic": "Something went wrong. Please try again."
 }

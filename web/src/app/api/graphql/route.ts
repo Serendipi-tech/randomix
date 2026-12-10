@@ -19,10 +19,14 @@ const apolloHandler = startServerAndCreateNextHandler<NextRequest, Context>(serv
     // non possono leggerlo/reinviarlo come header, ma il browser lo allega da solo
     const cookieToken = req.cookies.get(ADMIN_SESSION_COOKIE)?.value ?? null;
     const token = bearerToken ?? cookieToken;
-    if (!token) return { userId: null };
+    // Vercel non espone l'IP del client in un header dedicato: x-forwarded-for è la fonte standard,
+    // col primo valore della lista quando passa per più proxy.
+    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
+
+    if (!token) return { userId: null, ip };
 
     const payload = await verifyToken(token);
-    return { userId: payload?.userId ?? null };
+    return { userId: payload?.userId ?? null, ip };
   },
 });
 

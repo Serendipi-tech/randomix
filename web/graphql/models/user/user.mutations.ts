@@ -1,7 +1,14 @@
 import bcrypt from 'bcryptjs';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { createHash, randomBytes } from 'crypto';
-import { sendPasswordResetEmail, sendEmailChangeVerification } from '../../../src/lib/email';
+import {
+  sendPasswordResetEmail,
+  sendEmailChangeVerification,
+  sendPasswordChangedNotice,
+  sendEmailChangedNotice,
+} from '../../../src/lib/email';
+import { isPasswordValid, isUsernameValid } from '../../../src/lib/validation';
+import { enforceRateLimit } from '../../../src/lib/rateLimit';
 import { GraphQLError } from 'graphql';
 import { Prisma, User } from '../../../prisma/generated/prisma/client';
 import { builder, prisma } from '../../builder';
@@ -11,6 +18,11 @@ import { AuthPayloadRef } from './index';
 const GOOGLE_JWKS = createRemoteJWKSet(
   new URL('https://www.googleapis.com/oauth2/v3/certs'),
 );
+
+// Tentativi falliti tollerati su un singolo OTP prima di invalidarlo (E07/E10).
+const MAX_OTP_ATTEMPTS = 5;
+// Validità di OTP di recupero password e di cambio email (E07/E10): 15 minuti, non più 1 ora.
+const OTP_VALIDITY_MS = 15 * 60 * 1000;
 
 async function makeAuthPayload(user: User) {
   const accessToken = await signToken(user.id, user.email);
@@ -33,6 +45,16 @@ builder.mutationField('registerWithCredentials', (t) =>
       username: t.arg.string({ required: true }),
     },
     resolve: async (_root, { email, password, username }) => {
+      if (!isUsernameValid(username)) {
+        throw new GraphQLError('Username must be at least 3 characters.', {
+          extensions: { code: 'USERNAME_TOO_SHORT' },
+        });
+      }
+      if (!isPasswordValid(password)) {
+        throw new GraphQLError('Password must be at least 8 characters.', {
+          extensions: { code: 'WEAK_PASSWORD' },
+        });
+      }
       const passwordHash = await bcrypt.hash(password, 12);
       try {
         const user = await prisma.user.create({ data: { email, username, passwordHash } });
@@ -56,7 +78,10 @@ builder.mutationField('loginWithCredentials', (t) =>
       identifier: t.arg.string({ required: true }),
       password: t.arg.string({ required: true }),
     },
-    resolve: async (_root, { identifier, password }) => {
+    resolve: async (_root, { identifier, password }, ctx) => {
+      await enforceRateLimit(`login:ip:${ctx.ip}`, 20);
+      await enforceRateLimit(`login:id:${identifier}`, 10);
+
       const user = await prisma.user.findFirst({
         where: { OR: [{ email: identifier }, { username: identifier }] },
       });
@@ -114,17 +139,24 @@ builder.mutationField('requestPasswordReset', (t) =>
     args: {
       email: t.arg.string({ required: true }),
     },
-    resolve: async (_root, { email }) => {
+    resolve: async (_root, { email }, ctx) => {
+      await enforceRateLimit(`reset-request:ip:${ctx.ip}`, 10);
+      await enforceRateLimit(`reset-request:email:${email}`, 5);
+
       const user = await prisma.user.findUnique({ where: { email } });
       if (!user) return true; // nessuna info leak sull'esistenza dell'account
 
       const otp = Math.floor(100000 + Math.random() * 900000).toString();
       const tokenHash = createHash('sha256').update(otp).digest('hex');
-      const expiry = new Date(Date.now() + 60 * 60 * 1000);
+      const expiry = new Date(Date.now() + OTP_VALIDITY_MS);
 
       await prisma.user.update({
         where: { email },
-        data: { resetPasswordToken: tokenHash, resetPasswordTokenExpiry: expiry },
+        data: {
+          resetPasswordToken: tokenHash,
+          resetPasswordTokenExpiry: expiry,
+          resetPasswordAttempts: 0,
+        },
       });
 
       await sendPasswordResetEmail(email, otp, user.language);
@@ -141,26 +173,58 @@ builder.mutationField('resetPassword', (t) =>
       otp: t.arg.string({ required: true }),
       newPassword: t.arg.string({ required: true }),
     },
-    resolve: async (_root, { email, otp, newPassword }) => {
-      const user = await prisma.user.findUnique({ where: { email } });
-      const tokenHash = createHash('sha256').update(otp).digest('hex');
+    resolve: async (_root, { email, otp, newPassword }, ctx) => {
+      await enforceRateLimit(`reset-confirm:ip:${ctx.ip}`, 20);
 
-      if (
-        !user?.resetPasswordToken ||
-        !user.resetPasswordTokenExpiry ||
-        user.resetPasswordTokenExpiry < new Date() ||
-        tokenHash !== user.resetPasswordToken
-      ) {
+      const user = await prisma.user.findUnique({ where: { email } });
+
+      if (!user?.resetPasswordToken || !user.resetPasswordTokenExpiry || user.resetPasswordTokenExpiry < new Date()) {
         throw new GraphQLError('Invalid or expired code.', {
           extensions: { code: 'INVALID_OTP' },
+        });
+      }
+
+      const tokenHash = createHash('sha256').update(otp).digest('hex');
+      if (tokenHash !== user.resetPasswordToken) {
+        const attempts = user.resetPasswordAttempts + 1;
+        if (attempts >= MAX_OTP_ATTEMPTS) {
+          await prisma.user.update({
+            where: { email },
+            data: { resetPasswordToken: null, resetPasswordTokenExpiry: null, resetPasswordAttempts: 0 },
+          });
+          throw new GraphQLError('Too many wrong attempts. Request a new code.', {
+            extensions: { code: 'TOO_MANY_ATTEMPTS' },
+          });
+        }
+        await prisma.user.update({ where: { email }, data: { resetPasswordAttempts: attempts } });
+        throw new GraphQLError('Invalid or expired code.', {
+          extensions: { code: 'INVALID_OTP' },
+        });
+      }
+
+      if (!isPasswordValid(newPassword)) {
+        throw new GraphQLError('Password must be at least 8 characters.', {
+          extensions: { code: 'WEAK_PASSWORD' },
         });
       }
 
       const passwordHash = await bcrypt.hash(newPassword, 12);
       await prisma.user.update({
         where: { email },
-        data: { passwordHash, resetPasswordToken: null, resetPasswordTokenExpiry: null },
+        data: {
+          passwordHash,
+          resetPasswordToken: null,
+          resetPasswordTokenExpiry: null,
+          resetPasswordAttempts: 0,
+        },
       });
+
+      try {
+        // Avviso best-effort: un SMTP irraggiungibile non deve bloccare il reset.
+        await sendPasswordChangedNotice(email, user.language);
+      } catch {
+        // ignorato di proposito
+      }
 
       return true;
     },
@@ -184,8 +248,21 @@ builder.mutationField('changePassword', (t) =>
       if (!valid) {
         throw new GraphQLError('Invalid current password.', { extensions: { code: 'INVALID_CREDENTIALS' } });
       }
+      if (!isPasswordValid(newPassword)) {
+        throw new GraphQLError('Password must be at least 8 characters.', {
+          extensions: { code: 'WEAK_PASSWORD' },
+        });
+      }
       const passwordHash = await bcrypt.hash(newPassword, 12);
       await prisma.user.update({ where: { id: ctx.userId }, data: { passwordHash } });
+
+      try {
+        // Avviso best-effort: un SMTP irraggiungibile non deve bloccare il cambio password.
+        await sendPasswordChangedNotice(user.email, user.language);
+      } catch {
+        // ignorato di proposito
+      }
+
       return true;
     },
   }),
@@ -206,11 +283,16 @@ builder.mutationField('requestEmailChange', (t) =>
 
       const otp = Math.floor(100000 + Math.random() * 900000).toString();
       const tokenHash = createHash('sha256').update(otp).digest('hex');
-      const expiry = new Date(Date.now() + 60 * 60 * 1000);
+      const expiry = new Date(Date.now() + OTP_VALIDITY_MS);
 
       const user = await prisma.user.update({
         where: { id: ctx.userId },
-        data: { pendingEmail: newEmail, emailChangeToken: tokenHash, emailChangeTokenExpiry: expiry },
+        data: {
+          pendingEmail: newEmail,
+          emailChangeToken: tokenHash,
+          emailChangeTokenExpiry: expiry,
+          emailChangeAttempts: 0,
+        },
       });
 
       await sendEmailChangeVerification(newEmail, otp, user.language);
@@ -228,21 +310,37 @@ builder.mutationField('confirmEmailChange', (t) =>
     resolve: async (query, _root, { otp }, ctx) => {
       requireAuth(ctx.userId);
       const user = await prisma.user.findUnique({ where: { id: ctx.userId } });
-      const tokenHash = createHash('sha256').update(otp).digest('hex');
 
       if (
         !user?.pendingEmail ||
         !user.emailChangeToken ||
         !user.emailChangeTokenExpiry ||
-        user.emailChangeTokenExpiry < new Date() ||
-        tokenHash !== user.emailChangeToken
+        user.emailChangeTokenExpiry < new Date()
       ) {
         throw new GraphQLError('Invalid or expired code.', {
           extensions: { code: 'INVALID_OTP' },
         });
       }
 
-      return prisma.user.update({
+      const tokenHash = createHash('sha256').update(otp).digest('hex');
+      if (tokenHash !== user.emailChangeToken) {
+        const attempts = user.emailChangeAttempts + 1;
+        if (attempts >= MAX_OTP_ATTEMPTS) {
+          await prisma.user.update({
+            where: { id: ctx.userId },
+            data: { pendingEmail: null, emailChangeToken: null, emailChangeTokenExpiry: null, emailChangeAttempts: 0 },
+          });
+          throw new GraphQLError('Too many wrong attempts. Request a new code.', {
+            extensions: { code: 'TOO_MANY_ATTEMPTS' },
+          });
+        }
+        await prisma.user.update({ where: { id: ctx.userId }, data: { emailChangeAttempts: attempts } });
+        throw new GraphQLError('Invalid or expired code.', {
+          extensions: { code: 'INVALID_OTP' },
+        });
+      }
+
+      const updated = await prisma.user.update({
         ...query,
         where: { id: ctx.userId },
         data: {
@@ -250,8 +348,18 @@ builder.mutationField('confirmEmailChange', (t) =>
           pendingEmail: null,
           emailChangeToken: null,
           emailChangeTokenExpiry: null,
+          emailChangeAttempts: 0,
         },
       });
+
+      try {
+        // Avviso best-effort al vecchio indirizzo: un SMTP irraggiungibile non deve bloccare il cambio.
+        await sendEmailChangedNotice(user.email, user.pendingEmail, user.language);
+      } catch {
+        // ignorato di proposito
+      }
+
+      return updated;
     },
   }),
 );

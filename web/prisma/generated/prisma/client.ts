@@ -107,6 +107,11 @@ export type Notification = Prisma.NotificationModel
  */
 export type Payment = Prisma.PaymentModel
 /**
+ * Model RateLimitHit
+ * 
+ */
+export type RateLimitHit = Prisma.RateLimitHitModel
+/**
  * Model Rating
  * 
  */

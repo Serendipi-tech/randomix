@@ -7,10 +7,12 @@ model User {
 
     resetPasswordToken       String?
     resetPasswordTokenExpiry DateTime?
+    resetPasswordAttempts    Int       @default(0)
 
     pendingEmail           String?
     emailChangeToken       String?
     emailChangeTokenExpiry DateTime?
+    emailChangeAttempts    Int       @default(0)
 
     avatarUrl String?
     language  String? @default("en")

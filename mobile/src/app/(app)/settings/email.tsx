@@ -14,6 +14,7 @@ import { FormError } from '@/components/molecules/form-error';
 import { CardShell } from '@/components/cards/CardShell';
 import { useProfile } from '@/utils/useProfile';
 import { useEmailChange } from '@/utils/useEmailChange';
+import { getAuthErrorMessage } from '@/utils/getAuthErrorMessage';
 
 export default function EmailSettingsScreen() {
   const router = useRouter();
@@ -36,7 +37,7 @@ export default function EmailSettingsScreen() {
       await requestChange(newEmail.trim());
       setOtpSent(true);
     } catch (e) {
-      setLocalError((e as Error).message);
+      setLocalError(getAuthErrorMessage(e, t));
     }
   };
 
@@ -46,7 +47,7 @@ export default function EmailSettingsScreen() {
       await confirmChange(otp.trim());
       router.back();
     } catch (e) {
-      setLocalError((e as Error).message);
+      setLocalError(getAuthErrorMessage(e, t));
     }
   };
 

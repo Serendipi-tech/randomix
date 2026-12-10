@@ -1,0 +1,13 @@
+// Contatore a finestra fissa per il rate limiting (E06): una riga per chiave e finestra temporale,
+// incrementata a ogni chiamata. Nessuna relazione con altri modelli: la pulizia delle righe vecchie
+// non è ancora automatizzata, la tabella resta piccola finché il volume di traffico resta basso.
+// Oggi è usata in user.mutations.ts per proteggere gli endpoint di autenticazione da brute-force/spam:
+model RateLimitHit {
+    id String @id @default(cuid())
+
+    key         String
+    windowStart DateTime
+    count       Int      @default(1)
+
+    @@unique([key, windowStart])
+}
