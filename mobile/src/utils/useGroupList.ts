@@ -4,8 +4,8 @@ import { GroupMutations, GroupQueries } from '@randomix/graphql-schema';
 const { GROUP_LIST_SHARED_LIST_IDS } = GroupQueries;
 const { ADD_LIST_TO_GROUP_LIST, REMOVE_LIST_FROM_GROUP_LIST } = GroupMutations;
 
-// useGroupListMergedItems e useGroupListDraw rimossi: dipendevano dal catalogo Item condiviso,
-// disabilitato insieme al model (vedi item.prisma). Gruppi/Challenge sono da rifare (SUBROAD).
+// Il pool unificato di item del gruppo (GroupItem) vive in useGroupItems.ts; il sorteggio di
+// gruppo in useGroupDraw.ts (vedi docs/PLANES/gruppi-randomizzatore.md).
 
 export function useGroupListSharedListIds(groupListId: string) {
   const { data, loading, error } = useQuery<{ groupListSharedListIds: string[] }>(
@@ -17,7 +17,9 @@ export function useGroupListSharedListIds(groupListId: string) {
 }
 
 export function useGroupListManage(groupListId: string) {
-  const refetchQueries = ['GroupDetail', 'GroupListMergedItems', 'GroupListSharedListIds'];
+  // GroupListItems va ricaricata: aggiungere/togliere una lista fa entrare/uscire i suoi item dal
+  // pool di gruppo (hook di merge/pulizia lato resolver, vedi docs/PLANES/gruppi.md §1-2 Fase B).
+  const refetchQueries = ['GroupDetail', 'GroupListItems', 'GroupListSharedListIds'];
 
   const [addMutate, { loading: adding }] = useMutation(ADD_LIST_TO_GROUP_LIST, { refetchQueries });
   const [removeMutate, { loading: removing }] = useMutation(REMOVE_LIST_FROM_GROUP_LIST, {

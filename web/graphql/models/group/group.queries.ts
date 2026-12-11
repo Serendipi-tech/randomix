@@ -1,9 +1,11 @@
 import { GraphQLError } from 'graphql';
 import { builder, prisma } from '../../builder';
+import { toGroupItemShape } from './group.mutations';
 import {
   AnsweredGroupInviteRef,
   GroupDetailRef,
   GroupInviteRef,
+  GroupItemRef,
   GroupSummaryRef,
   SentGroupInviteRef,
 } from './index';
@@ -180,46 +182,44 @@ builder.queryField('sentGroupInvites', (t) =>
   }),
 );
 
-// Disabilitato insieme a Item: il merge deduplicava gli item condivisi tra i membri, concetto che
-// non esiste più con item personali (vedi item.prisma). Gruppi/Challenge sono comunque da rifare (SUBROAD).
-//
-// builder.queryField('groupListMergedItems', (t) =>
-//   t.field({
-//     type: [ItemRef],
-//     args: { groupListId: t.arg.id({ required: true }) },
-//     resolve: async (_root, { groupListId }, ctx) => {
-//       requireAuth(ctx.userId);
-//       const glId = String(groupListId);
-//       const groupList = await prisma.groupList.findUnique({
-//         where: { id: glId },
-//         select: { groupId: true },
-//       });
-//       if (!groupList) {
-//         throw new GraphQLError('Lista gruppo non trovata.', { extensions: { code: 'NOT_FOUND' } });
-//       }
-//       const membership = await prisma.group_User.findUnique({
-//         where: { groupId_userId: { groupId: groupList.groupId, userId: ctx.userId } },
-//       });
-//       if (!membership) {
-//         throw new GraphQLError('Non sei membro di questo gruppo.', { extensions: { code: 'FORBIDDEN' } });
-//       }
-//       const listUserItems = await prisma.list_UserItem.findMany({
-//         where: { list: { groupLists: { some: { id: glId } } } },
-//         include: { userItem: { include: { item: true } } },
-//       });
-//       const seen = new Set<string>();
-//       const items = [];
-//       for (const lui of listUserItems) {
-//         const item = lui.userItem.item;
-//         if (!seen.has(item.id)) {
-//           seen.add(item.id);
-//           items.push(item);
-//         }
-//       }
-//       return items;
-//     },
-//   }),
-// );
+// Pool unificato di item della GroupList, deduplicati via GroupItem (vedi docs/PLANES/gruppi.md §1-2).
+// Sostituisce la vecchia groupListMergedItems: quella deduplicava sul catalogo condiviso Item, concetto
+// non più esistente con gli item personali — questa deduplica sul merge esplicito in GroupItem.
+builder.queryField('groupListItems', (t) =>
+  t.field({
+    type: [GroupItemRef],
+    args: { groupListId: t.arg.id({ required: true }) },
+    resolve: async (_root, { groupListId }, ctx) => {
+      requireAuth(ctx.userId);
+      const glId = String(groupListId);
+      const groupList = await prisma.groupList.findUnique({
+        where: { id: glId },
+        select: { groupId: true },
+      });
+      if (!groupList) {
+        throw new GraphQLError('Lista gruppo non trovata.', { extensions: { code: 'NOT_FOUND' } });
+      }
+      const membership = await prisma.group_User.findUnique({
+        where: { groupId_userId: { groupId: groupList.groupId, userId: ctx.userId } },
+      });
+      if (!membership) {
+        throw new GraphQLError('Non sei membro di questo gruppo.', { extensions: { code: 'FORBIDDEN' } });
+      }
+      const groupItems = await prisma.groupItem.findMany({
+        where: { groupListId: glId },
+        include: {
+          category: true,
+          userItemLinks: {
+            where: { userItem: { isHidden: false } }, // difesa in profondità, vedi punto 7 del piano
+            include: { userItem: { select: { id: true, name: true, user: true } } },
+          },
+          lastAcceptedBy: true,
+        },
+      });
+      return groupItems.map(toGroupItemShape);
+    },
+  }),
+);
 
 // ID delle liste dell'utente corrente già condivise in questa GroupList (per i toggle condividi/rimuovi)
 builder.queryField('groupListSharedListIds', (t) =>

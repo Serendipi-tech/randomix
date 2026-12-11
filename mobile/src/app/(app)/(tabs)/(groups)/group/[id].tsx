@@ -197,7 +197,12 @@ export default function GroupDetailScreen() {
                 onPress={() =>
                   router.push({
                     pathname: '/group-list/[groupListId]',
-                    params: { groupListId: gl.id, listName: gl.name },
+                    params: {
+                      groupListId: gl.id,
+                      listName: gl.name,
+                      listColor: gl.color,
+                      canManage: canManage ? '1' : '0',
+                    },
                   })
                 }
               />

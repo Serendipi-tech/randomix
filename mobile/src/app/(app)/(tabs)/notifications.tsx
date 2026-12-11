@@ -194,6 +194,9 @@ export default function NotificationsScreen() {
 
     // Solo le notifiche di sistema hanno una pagina propria: le altre si leggono dalla riga
     const isSystem = item.notificationType === 'SYSTEM';
+    // Sorteggio di gruppo accettato: segna come letta e apre il gruppo (deep-link), vedi
+    // docs/PLANES/gruppi-randomizzatore.md §D2
+    const isGroupDraw = item.notificationType === 'GROUP_DRAW_ACCEPTED';
 
     return (
       <NotificationCard
@@ -206,9 +209,14 @@ export default function NotificationsScreen() {
         onPress={
           isSystem
             ? () => router.push({ pathname: '/notification/[id]', params: { id: item.id } })
-            : item.unread
-              ? () => markAsRead(item.id)
-              : undefined
+            : isGroupDraw && item.group
+              ? () => {
+                  if (item.unread) markAsRead(item.id);
+                  router.push({ pathname: '/group/[id]', params: { id: item.group!.id } });
+                }
+              : item.unread
+                ? () => markAsRead(item.id)
+                : undefined
         }
       />
     );

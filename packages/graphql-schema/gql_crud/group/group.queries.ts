@@ -86,19 +86,39 @@ export const SENT_GROUP_INVITES: DocumentNode = parse(`
   }
 `);
 
-// Disabilitato insieme a Item lato server (groupListMergedItems commentato in group.queries.ts):
-// il merge deduplicava item condivisi tra membri, concetto che non esiste più con item personali.
-// export const GROUP_LIST_MERGED_ITEMS: DocumentNode = parse(`
-//   query GroupListMergedItems($groupListId: ID!) {
-//     groupListMergedItems(groupListId: $groupListId) {
-//       id
-//       name
-//       description
-//       imageUrl
-//       category
-//     }
-//   }
-// `);
+export const GROUP_LIST_ITEMS: DocumentNode = parse(`
+  query GroupListItems($groupListId: ID!) {
+    groupListItems(groupListId: $groupListId) {
+      id
+      name
+      description
+      category {
+        id
+        name
+        nameEn
+        icon
+      }
+      userItemLinks {
+        userItemId
+        name
+        owner {
+          id
+          username
+          avatarUrl
+        }
+      }
+      count
+      skippedCount
+      acceptedCount
+      lastAcceptedAt
+      lastAcceptedBy {
+        id
+        username
+        avatarUrl
+      }
+    }
+  }
+`);
 
 export const GROUP_LIST_SHARED_LIST_IDS: DocumentNode = parse(`
   query GroupListSharedListIds($groupListId: ID!) {

@@ -1,5 +1,6 @@
 import { GraphQLError } from 'graphql';
 import { builder, prisma } from '../../builder';
+import { cleanupOrphanedGroupItemLinks } from '../group/groupItemCleanup';
 import { getActiveMembership } from '../membership/limitations';
 import './index';
 
@@ -129,8 +130,22 @@ builder.mutationField('deleteList', (t) =>
     args: { id: t.arg.id({ required: true }) },
     resolve: async (_root, { id }, ctx) => {
       requireAuth(ctx.userId);
-      await requireOwnedList(String(id), ctx.userId);
-      await prisma.list.delete({ where: { id: String(id) } });
+      const listId = String(id);
+      await requireOwnedList(listId, ctx.userId);
+
+      // GroupList in cui la lista è condivisa e tutti i suoi userItemId, prima della cascade (punto
+      // 5.d): la cascade su List_UserItem/memberLists non tocca GroupItem_UserItem, nessuna relazione diretta
+      const [sharedGroupLists, listUserItems] = await Promise.all([
+        prisma.groupList.findMany({ where: { memberLists: { some: { id: listId } } }, select: { id: true } }),
+        prisma.list_UserItem.findMany({ where: { listId }, select: { userItemId: true } }),
+      ]);
+      const userItemIds = listUserItems.map((l) => l.userItemId);
+
+      await prisma.list.delete({ where: { id: listId } });
+
+      for (const groupList of sharedGroupLists) {
+        await cleanupOrphanedGroupItemLinks(groupList.id, userItemIds);
+      }
       return true;
     },
   }),

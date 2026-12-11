@@ -64,14 +64,74 @@ model GroupList {
     group   Group  @relation(fields: [groupId], references: [id], onDelete: Cascade)
 
     memberLists         List[] // liste dei membri del gruppo
+    groupItems          GroupItem[] // pool unificato di item del gruppo, vedi docs/PLANES/gruppi.md §1-2
     // items Item[] // disabilitato insieme a Item, vedi item.prisma — Gruppi/Challenge non attivi (SUBROAD)
     listCategories      ListCategory[] // categorie di item del gruppo
     connectedChallenges GroupChallenge[] // sfide del gruppo a cui partecipare
+    notifications       Notification[] // notifiche di sorteggio accettato, vedi docs/PLANES/gruppi-randomizzatore.md §D2
 
     // acceptedItemsHistory GroupList_AcceptedItemHistory[] // disabilitato insieme a Item
 
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
+}
+
+// Identità di gruppo per un item: creabile direttamente, o nata dal merge di più User_Item dei
+// membri (vedi docs/PLANES/gruppi.md §1-2). Scoped a GroupList, non tocca User_Item/List_UserItem
+// (modello personale, usato in tutta l'app).
+model GroupItem {
+    id String @id @default(cuid())
+
+    groupListId String
+    groupList   GroupList @relation(fields: [groupListId], references: [id], onDelete: Cascade)
+
+    creatorId String?
+    creator   User?   @relation("GroupItemCreator", fields: [creatorId], references: [id], onDelete: SetNull)
+
+    name        String
+    description String?
+    categoryId  String
+    category    Category @relation(fields: [categoryId], references: [id])
+
+    userItemLinks GroupItem_UserItem[] // merge: User_Item di membri diversi "uguali" per il gruppo
+
+    count         Int @default(0) // contatori randomizer di GRUPPO, separati da List_UserItem
+    skippedCount  Int @default(0)
+    acceptedCount Int @default(0)
+
+    // ultimo sorteggio accettato in evidenza, vedi docs/PLANES/gruppi-randomizzatore.md §D5 — non uno
+    // storico completo, solo l'ultimo
+    lastAcceptedAt   DateTime?
+    lastAcceptedById String?
+    lastAcceptedBy   User?     @relation("GroupItemLastAcceptedBy", fields: [lastAcceptedById], references: [id], onDelete: SetNull)
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([groupListId])
+    @@unique([id, groupListId]) // permette la FK composta sotto: non un vincolo di unicità "vero",
+    // serve solo perché Postgres richiede che la FK referenzi una colonna (qui coppia) con un indice unico
+}
+
+// Join esplicito, non m2m implicita: serve il vincolo DB "un User_Item sta in un solo GroupItem
+// per GroupList". Un controllo solo a runtime nel resolver ha una finestra di race fra il check e
+// l'insert; un vincolo unique no. Postgres vede solo le colonne di questa tabella — serve
+// groupListId denormalizzato qui. La FK composta sotto verso [GroupItem.id, GroupItem.groupListId]
+// garantisce che quel valore denormalizzato non possa mai divergere dal GroupItem puntato.
+model GroupItem_UserItem {
+    id String @id @default(cuid())
+
+    groupItemId String
+    groupListId String // copiato da GroupItem.groupListId alla creazione, non cambia mai dopo
+    groupItem   GroupItem @relation(fields: [groupItemId, groupListId], references: [id, groupListId], onDelete: Cascade)
+
+    userItemId String
+    userItem   User_Item @relation(fields: [userItemId], references: [id], onDelete: Cascade)
+
+    createdAt DateTime @default(now())
+
+    @@unique([userItemId, groupListId]) // IL vincolo: un User_Item, un solo GroupItem per GroupList
+    @@index([groupItemId])
 }
 
 // Disabilitato insieme a Item: lo storico riguardava solo item condivisi tra i membri del gruppo,

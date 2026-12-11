@@ -34,6 +34,8 @@ model User {
     groups            Group[]
     groupMemberships  Group_User[]
     groupListsCreated GroupList[] // liste dei gruppi create dall'utente
+    groupItemsCreated GroupItem[] @relation("GroupItemCreator") // GroupItem creati da questo utente (creatorId si imposta solo alla creazione, non al merge)
+    groupItemsLastAccepted GroupItem[] @relation("GroupItemLastAcceptedBy") // ultimo sorteggio accettato in evidenza, vedi gruppi-randomizzatore.md §D5
 
     lists     List[]
     tags      Tag[]

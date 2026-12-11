@@ -17,7 +17,7 @@ builder.queryField('myNotifications', (t) =>
       requireAuth(ctx.userId);
       return prisma.notification.findMany({
         where: { receiverId: ctx.userId, notificationType: { not: 'GROUP_INVITE' } },
-        include: { sender: true },
+        include: { sender: true, group: { select: { name: true } } },
         orderBy: { createdAt: 'desc' },
       });
     },

@@ -327,6 +327,8 @@ export type UserWhereInput = {
   groups?: Prisma.GroupListRelationFilter
   groupMemberships?: Prisma.Group_UserListRelationFilter
   groupListsCreated?: Prisma.GroupListListRelationFilter
+  groupItemsCreated?: Prisma.GroupItemListRelationFilter
+  groupItemsLastAccepted?: Prisma.GroupItemListRelationFilter
   lists?: Prisma.ListListRelationFilter
   tags?: Prisma.TagListRelationFilter
   userItems?: Prisma.User_ItemListRelationFilter
@@ -363,6 +365,8 @@ export type UserOrderByWithRelationInput = {
   groups?: Prisma.GroupOrderByRelationAggregateInput
   groupMemberships?: Prisma.Group_UserOrderByRelationAggregateInput
   groupListsCreated?: Prisma.GroupListOrderByRelationAggregateInput
+  groupItemsCreated?: Prisma.GroupItemOrderByRelationAggregateInput
+  groupItemsLastAccepted?: Prisma.GroupItemOrderByRelationAggregateInput
   lists?: Prisma.ListOrderByRelationAggregateInput
   tags?: Prisma.TagOrderByRelationAggregateInput
   userItems?: Prisma.User_ItemOrderByRelationAggregateInput
@@ -403,6 +407,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   groups?: Prisma.GroupListRelationFilter
   groupMemberships?: Prisma.Group_UserListRelationFilter
   groupListsCreated?: Prisma.GroupListListRelationFilter
+  groupItemsCreated?: Prisma.GroupItemListRelationFilter
+  groupItemsLastAccepted?: Prisma.GroupItemListRelationFilter
   lists?: Prisma.ListListRelationFilter
   tags?: Prisma.TagListRelationFilter
   userItems?: Prisma.User_ItemListRelationFilter
@@ -487,6 +493,8 @@ export type UserCreateInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   tags?: Prisma.TagCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemCreateNestedManyWithoutUserInput
@@ -523,6 +531,8 @@ export type UserUncheckedCreateInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserUncheckedCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemUncheckedCreateNestedManyWithoutUserInput
@@ -559,6 +569,8 @@ export type UserUpdateInput = {
   groups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUpdateManyWithoutUserNestedInput
@@ -595,6 +607,8 @@ export type UserUncheckedUpdateInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUncheckedUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUncheckedUpdateManyWithoutUserNestedInput
@@ -789,6 +803,38 @@ export type UserUpdateOneWithoutGroupListsCreatedNestedInput = {
   delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutGroupListsCreatedInput, Prisma.UserUpdateWithoutGroupListsCreatedInput>, Prisma.UserUncheckedUpdateWithoutGroupListsCreatedInput>
+}
+
+export type UserCreateNestedOneWithoutGroupItemsCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutGroupItemsCreatedInput, Prisma.UserUncheckedCreateWithoutGroupItemsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutGroupItemsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutGroupItemsLastAcceptedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutGroupItemsLastAcceptedInput, Prisma.UserUncheckedCreateWithoutGroupItemsLastAcceptedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutGroupItemsLastAcceptedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutGroupItemsCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutGroupItemsCreatedInput, Prisma.UserUncheckedCreateWithoutGroupItemsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutGroupItemsCreatedInput
+  upsert?: Prisma.UserUpsertWithoutGroupItemsCreatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutGroupItemsCreatedInput, Prisma.UserUpdateWithoutGroupItemsCreatedInput>, Prisma.UserUncheckedUpdateWithoutGroupItemsCreatedInput>
+}
+
+export type UserUpdateOneWithoutGroupItemsLastAcceptedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutGroupItemsLastAcceptedInput, Prisma.UserUncheckedCreateWithoutGroupItemsLastAcceptedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutGroupItemsLastAcceptedInput
+  upsert?: Prisma.UserUpsertWithoutGroupItemsLastAcceptedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutGroupItemsLastAcceptedInput, Prisma.UserUpdateWithoutGroupItemsLastAcceptedInput>, Prisma.UserUncheckedUpdateWithoutGroupItemsLastAcceptedInput>
 }
 
 export type UserCreateNestedOneWithoutUserItemsInput = {
@@ -1015,6 +1061,8 @@ export type UserCreateWithoutGroupsInput = {
   reportReported?: Prisma.ReportCreateNestedManyWithoutReportedInput
   groupMemberships?: Prisma.Group_UserCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   tags?: Prisma.TagCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemCreateNestedManyWithoutUserInput
@@ -1050,6 +1098,8 @@ export type UserUncheckedCreateWithoutGroupsInput = {
   reportReported?: Prisma.ReportUncheckedCreateNestedManyWithoutReportedInput
   groupMemberships?: Prisma.Group_UserUncheckedCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemUncheckedCreateNestedManyWithoutUserInput
@@ -1101,6 +1151,8 @@ export type UserUpdateWithoutGroupsInput = {
   reportReported?: Prisma.ReportUpdateManyWithoutReportedNestedInput
   groupMemberships?: Prisma.Group_UserUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUpdateManyWithoutUserNestedInput
@@ -1136,6 +1188,8 @@ export type UserUncheckedUpdateWithoutGroupsInput = {
   reportReported?: Prisma.ReportUncheckedUpdateManyWithoutReportedNestedInput
   groupMemberships?: Prisma.Group_UserUncheckedUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUncheckedUpdateManyWithoutUserNestedInput
@@ -1171,6 +1225,8 @@ export type UserCreateWithoutGroupMembershipsInput = {
   reportReported?: Prisma.ReportCreateNestedManyWithoutReportedInput
   groups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
   groupListsCreated?: Prisma.GroupListCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   tags?: Prisma.TagCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemCreateNestedManyWithoutUserInput
@@ -1206,6 +1262,8 @@ export type UserUncheckedCreateWithoutGroupMembershipsInput = {
   reportReported?: Prisma.ReportUncheckedCreateNestedManyWithoutReportedInput
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
   groupListsCreated?: Prisma.GroupListUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemUncheckedCreateNestedManyWithoutUserInput
@@ -1257,6 +1315,8 @@ export type UserUpdateWithoutGroupMembershipsInput = {
   reportReported?: Prisma.ReportUpdateManyWithoutReportedNestedInput
   groups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
   groupListsCreated?: Prisma.GroupListUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUpdateManyWithoutUserNestedInput
@@ -1292,6 +1352,8 @@ export type UserUncheckedUpdateWithoutGroupMembershipsInput = {
   reportReported?: Prisma.ReportUncheckedUpdateManyWithoutReportedNestedInput
   groups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
   groupListsCreated?: Prisma.GroupListUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUncheckedUpdateManyWithoutUserNestedInput
@@ -1327,6 +1389,8 @@ export type UserCreateWithoutGroupListsCreatedInput = {
   reportReported?: Prisma.ReportCreateNestedManyWithoutReportedInput
   groups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserCreateNestedManyWithoutUserInput
+  groupItemsCreated?: Prisma.GroupItemCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   tags?: Prisma.TagCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemCreateNestedManyWithoutUserInput
@@ -1362,6 +1426,8 @@ export type UserUncheckedCreateWithoutGroupListsCreatedInput = {
   reportReported?: Prisma.ReportUncheckedCreateNestedManyWithoutReportedInput
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserUncheckedCreateNestedManyWithoutUserInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemUncheckedCreateNestedManyWithoutUserInput
@@ -1413,6 +1479,8 @@ export type UserUpdateWithoutGroupListsCreatedInput = {
   reportReported?: Prisma.ReportUpdateManyWithoutReportedNestedInput
   groups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUpdateManyWithoutUserNestedInput
+  groupItemsCreated?: Prisma.GroupItemUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUpdateManyWithoutUserNestedInput
@@ -1448,6 +1516,336 @@ export type UserUncheckedUpdateWithoutGroupListsCreatedInput = {
   reportReported?: Prisma.ReportUncheckedUpdateManyWithoutReportedNestedInput
   groups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUncheckedUpdateManyWithoutUserNestedInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedUpdateManyWithoutLastAcceptedByNestedInput
+  lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  userItems?: Prisma.User_ItemUncheckedUpdateManyWithoutUserNestedInput
+  ratings?: Prisma.RatingUncheckedUpdateManyWithoutUserNestedInput
+  feedbacks?: Prisma.UserFeedbackUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutGroupItemsCreatedInput = {
+  id?: string
+  username: string
+  email: string
+  passwordHash?: string | null
+  resetPasswordToken?: string | null
+  resetPasswordTokenExpiry?: Date | string | null
+  resetPasswordAttempts?: number
+  pendingEmail?: string | null
+  emailChangeToken?: string | null
+  emailChangeTokenExpiry?: Date | string | null
+  emailChangeAttempts?: number
+  avatarUrl?: string | null
+  language?: string | null
+  role?: $Enums.ROLES
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  friendshipSender?: Prisma.FriendshipCreateNestedManyWithoutSenderInput
+  friendshipReceiver?: Prisma.FriendshipCreateNestedManyWithoutReceiverInput
+  notificationSender?: Prisma.NotificationCreateNestedManyWithoutSenderInput
+  notificationReceiver?: Prisma.NotificationCreateNestedManyWithoutReceiverInput
+  reportSender?: Prisma.ReportCreateNestedManyWithoutSenderInput
+  reportReported?: Prisma.ReportCreateNestedManyWithoutReportedInput
+  groups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.Group_UserCreateNestedManyWithoutUserInput
+  groupListsCreated?: Prisma.GroupListCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemCreateNestedManyWithoutLastAcceptedByInput
+  lists?: Prisma.ListCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  userItems?: Prisma.User_ItemCreateNestedManyWithoutUserInput
+  ratings?: Prisma.RatingCreateNestedManyWithoutUserInput
+  feedbacks?: Prisma.UserFeedbackCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutGroupItemsCreatedInput = {
+  id?: string
+  username: string
+  email: string
+  passwordHash?: string | null
+  resetPasswordToken?: string | null
+  resetPasswordTokenExpiry?: Date | string | null
+  resetPasswordAttempts?: number
+  pendingEmail?: string | null
+  emailChangeToken?: string | null
+  emailChangeTokenExpiry?: Date | string | null
+  emailChangeAttempts?: number
+  avatarUrl?: string | null
+  language?: string | null
+  role?: $Enums.ROLES
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  friendshipSender?: Prisma.FriendshipUncheckedCreateNestedManyWithoutSenderInput
+  friendshipReceiver?: Prisma.FriendshipUncheckedCreateNestedManyWithoutReceiverInput
+  notificationSender?: Prisma.NotificationUncheckedCreateNestedManyWithoutSenderInput
+  notificationReceiver?: Prisma.NotificationUncheckedCreateNestedManyWithoutReceiverInput
+  reportSender?: Prisma.ReportUncheckedCreateNestedManyWithoutSenderInput
+  reportReported?: Prisma.ReportUncheckedCreateNestedManyWithoutReportedInput
+  groups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.Group_UserUncheckedCreateNestedManyWithoutUserInput
+  groupListsCreated?: Prisma.GroupListUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedCreateNestedManyWithoutLastAcceptedByInput
+  lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  userItems?: Prisma.User_ItemUncheckedCreateNestedManyWithoutUserInput
+  ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutUserInput
+  feedbacks?: Prisma.UserFeedbackUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutGroupItemsCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutGroupItemsCreatedInput, Prisma.UserUncheckedCreateWithoutGroupItemsCreatedInput>
+}
+
+export type UserCreateWithoutGroupItemsLastAcceptedInput = {
+  id?: string
+  username: string
+  email: string
+  passwordHash?: string | null
+  resetPasswordToken?: string | null
+  resetPasswordTokenExpiry?: Date | string | null
+  resetPasswordAttempts?: number
+  pendingEmail?: string | null
+  emailChangeToken?: string | null
+  emailChangeTokenExpiry?: Date | string | null
+  emailChangeAttempts?: number
+  avatarUrl?: string | null
+  language?: string | null
+  role?: $Enums.ROLES
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  friendshipSender?: Prisma.FriendshipCreateNestedManyWithoutSenderInput
+  friendshipReceiver?: Prisma.FriendshipCreateNestedManyWithoutReceiverInput
+  notificationSender?: Prisma.NotificationCreateNestedManyWithoutSenderInput
+  notificationReceiver?: Prisma.NotificationCreateNestedManyWithoutReceiverInput
+  reportSender?: Prisma.ReportCreateNestedManyWithoutSenderInput
+  reportReported?: Prisma.ReportCreateNestedManyWithoutReportedInput
+  groups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.Group_UserCreateNestedManyWithoutUserInput
+  groupListsCreated?: Prisma.GroupListCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemCreateNestedManyWithoutCreatorInput
+  lists?: Prisma.ListCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagCreateNestedManyWithoutUserInput
+  userItems?: Prisma.User_ItemCreateNestedManyWithoutUserInput
+  ratings?: Prisma.RatingCreateNestedManyWithoutUserInput
+  feedbacks?: Prisma.UserFeedbackCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutGroupItemsLastAcceptedInput = {
+  id?: string
+  username: string
+  email: string
+  passwordHash?: string | null
+  resetPasswordToken?: string | null
+  resetPasswordTokenExpiry?: Date | string | null
+  resetPasswordAttempts?: number
+  pendingEmail?: string | null
+  emailChangeToken?: string | null
+  emailChangeTokenExpiry?: Date | string | null
+  emailChangeAttempts?: number
+  avatarUrl?: string | null
+  language?: string | null
+  role?: $Enums.ROLES
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  friendshipSender?: Prisma.FriendshipUncheckedCreateNestedManyWithoutSenderInput
+  friendshipReceiver?: Prisma.FriendshipUncheckedCreateNestedManyWithoutReceiverInput
+  notificationSender?: Prisma.NotificationUncheckedCreateNestedManyWithoutSenderInput
+  notificationReceiver?: Prisma.NotificationUncheckedCreateNestedManyWithoutReceiverInput
+  reportSender?: Prisma.ReportUncheckedCreateNestedManyWithoutSenderInput
+  reportReported?: Prisma.ReportUncheckedCreateNestedManyWithoutReportedInput
+  groups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
+  groupMemberships?: Prisma.Group_UserUncheckedCreateNestedManyWithoutUserInput
+  groupListsCreated?: Prisma.GroupListUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedCreateNestedManyWithoutCreatorInput
+  lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
+  userItems?: Prisma.User_ItemUncheckedCreateNestedManyWithoutUserInput
+  ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutUserInput
+  feedbacks?: Prisma.UserFeedbackUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutGroupItemsLastAcceptedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutGroupItemsLastAcceptedInput, Prisma.UserUncheckedCreateWithoutGroupItemsLastAcceptedInput>
+}
+
+export type UserUpsertWithoutGroupItemsCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutGroupItemsCreatedInput, Prisma.UserUncheckedUpdateWithoutGroupItemsCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutGroupItemsCreatedInput, Prisma.UserUncheckedCreateWithoutGroupItemsCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutGroupItemsCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutGroupItemsCreatedInput, Prisma.UserUncheckedUpdateWithoutGroupItemsCreatedInput>
+}
+
+export type UserUpdateWithoutGroupItemsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resetPasswordAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  pendingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailChangeToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailChangeTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailChangeAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumROLESFieldUpdateOperationsInput | $Enums.ROLES
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  friendshipSender?: Prisma.FriendshipUpdateManyWithoutSenderNestedInput
+  friendshipReceiver?: Prisma.FriendshipUpdateManyWithoutReceiverNestedInput
+  notificationSender?: Prisma.NotificationUpdateManyWithoutSenderNestedInput
+  notificationReceiver?: Prisma.NotificationUpdateManyWithoutReceiverNestedInput
+  reportSender?: Prisma.ReportUpdateManyWithoutSenderNestedInput
+  reportReported?: Prisma.ReportUpdateManyWithoutReportedNestedInput
+  groups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.Group_UserUpdateManyWithoutUserNestedInput
+  groupListsCreated?: Prisma.GroupListUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUpdateManyWithoutLastAcceptedByNestedInput
+  lists?: Prisma.ListUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  userItems?: Prisma.User_ItemUpdateManyWithoutUserNestedInput
+  ratings?: Prisma.RatingUpdateManyWithoutUserNestedInput
+  feedbacks?: Prisma.UserFeedbackUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutGroupItemsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resetPasswordAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  pendingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailChangeToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailChangeTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailChangeAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumROLESFieldUpdateOperationsInput | $Enums.ROLES
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  friendshipSender?: Prisma.FriendshipUncheckedUpdateManyWithoutSenderNestedInput
+  friendshipReceiver?: Prisma.FriendshipUncheckedUpdateManyWithoutReceiverNestedInput
+  notificationSender?: Prisma.NotificationUncheckedUpdateManyWithoutSenderNestedInput
+  notificationReceiver?: Prisma.NotificationUncheckedUpdateManyWithoutReceiverNestedInput
+  reportSender?: Prisma.ReportUncheckedUpdateManyWithoutSenderNestedInput
+  reportReported?: Prisma.ReportUncheckedUpdateManyWithoutReportedNestedInput
+  groups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.Group_UserUncheckedUpdateManyWithoutUserNestedInput
+  groupListsCreated?: Prisma.GroupListUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedUpdateManyWithoutLastAcceptedByNestedInput
+  lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
+  userItems?: Prisma.User_ItemUncheckedUpdateManyWithoutUserNestedInput
+  ratings?: Prisma.RatingUncheckedUpdateManyWithoutUserNestedInput
+  feedbacks?: Prisma.UserFeedbackUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserUpsertWithoutGroupItemsLastAcceptedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutGroupItemsLastAcceptedInput, Prisma.UserUncheckedUpdateWithoutGroupItemsLastAcceptedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutGroupItemsLastAcceptedInput, Prisma.UserUncheckedCreateWithoutGroupItemsLastAcceptedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutGroupItemsLastAcceptedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutGroupItemsLastAcceptedInput, Prisma.UserUncheckedUpdateWithoutGroupItemsLastAcceptedInput>
+}
+
+export type UserUpdateWithoutGroupItemsLastAcceptedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resetPasswordAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  pendingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailChangeToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailChangeTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailChangeAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumROLESFieldUpdateOperationsInput | $Enums.ROLES
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  friendshipSender?: Prisma.FriendshipUpdateManyWithoutSenderNestedInput
+  friendshipReceiver?: Prisma.FriendshipUpdateManyWithoutReceiverNestedInput
+  notificationSender?: Prisma.NotificationUpdateManyWithoutSenderNestedInput
+  notificationReceiver?: Prisma.NotificationUpdateManyWithoutReceiverNestedInput
+  reportSender?: Prisma.ReportUpdateManyWithoutSenderNestedInput
+  reportReported?: Prisma.ReportUpdateManyWithoutReportedNestedInput
+  groups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.Group_UserUpdateManyWithoutUserNestedInput
+  groupListsCreated?: Prisma.GroupListUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUpdateManyWithoutCreatorNestedInput
+  lists?: Prisma.ListUpdateManyWithoutUserNestedInput
+  tags?: Prisma.TagUpdateManyWithoutUserNestedInput
+  userItems?: Prisma.User_ItemUpdateManyWithoutUserNestedInput
+  ratings?: Prisma.RatingUpdateManyWithoutUserNestedInput
+  feedbacks?: Prisma.UserFeedbackUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutGroupItemsLastAcceptedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetPasswordTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resetPasswordAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  pendingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailChangeToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailChangeTokenExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailChangeAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumROLESFieldUpdateOperationsInput | $Enums.ROLES
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  friendshipSender?: Prisma.FriendshipUncheckedUpdateManyWithoutSenderNestedInput
+  friendshipReceiver?: Prisma.FriendshipUncheckedUpdateManyWithoutReceiverNestedInput
+  notificationSender?: Prisma.NotificationUncheckedUpdateManyWithoutSenderNestedInput
+  notificationReceiver?: Prisma.NotificationUncheckedUpdateManyWithoutReceiverNestedInput
+  reportSender?: Prisma.ReportUncheckedUpdateManyWithoutSenderNestedInput
+  reportReported?: Prisma.ReportUncheckedUpdateManyWithoutReportedNestedInput
+  groups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
+  groupMemberships?: Prisma.Group_UserUncheckedUpdateManyWithoutUserNestedInput
+  groupListsCreated?: Prisma.GroupListUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedUpdateManyWithoutCreatorNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUncheckedUpdateManyWithoutUserNestedInput
@@ -1484,6 +1882,8 @@ export type UserCreateWithoutUserItemsInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   tags?: Prisma.TagCreateNestedManyWithoutUserInput
   ratings?: Prisma.RatingCreateNestedManyWithoutUserInput
@@ -1519,6 +1919,8 @@ export type UserUncheckedCreateWithoutUserItemsInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserUncheckedCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutUserInput
@@ -1570,6 +1972,8 @@ export type UserUpdateWithoutUserItemsInput = {
   groups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUpdateManyWithoutUserNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutUserNestedInput
@@ -1605,6 +2009,8 @@ export type UserUncheckedUpdateWithoutUserItemsInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUncheckedUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutUserNestedInput
@@ -1640,6 +2046,8 @@ export type UserCreateWithoutListsInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemCreateNestedManyWithoutLastAcceptedByInput
   tags?: Prisma.TagCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemCreateNestedManyWithoutUserInput
   ratings?: Prisma.RatingCreateNestedManyWithoutUserInput
@@ -1675,6 +2083,8 @@ export type UserUncheckedCreateWithoutListsInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserUncheckedCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedCreateNestedManyWithoutLastAcceptedByInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemUncheckedCreateNestedManyWithoutUserInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutUserInput
@@ -1726,6 +2136,8 @@ export type UserUpdateWithoutListsInput = {
   groups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUpdateManyWithoutLastAcceptedByNestedInput
   tags?: Prisma.TagUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUpdateManyWithoutUserNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutUserNestedInput
@@ -1761,6 +2173,8 @@ export type UserUncheckedUpdateWithoutListsInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUncheckedUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedUpdateManyWithoutLastAcceptedByNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUncheckedUpdateManyWithoutUserNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutUserNestedInput
@@ -1795,6 +2209,8 @@ export type UserCreateWithoutNotificationSenderInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   tags?: Prisma.TagCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemCreateNestedManyWithoutUserInput
@@ -1830,6 +2246,8 @@ export type UserUncheckedCreateWithoutNotificationSenderInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserUncheckedCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemUncheckedCreateNestedManyWithoutUserInput
@@ -1870,6 +2288,8 @@ export type UserCreateWithoutNotificationReceiverInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   tags?: Prisma.TagCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemCreateNestedManyWithoutUserInput
@@ -1905,6 +2325,8 @@ export type UserUncheckedCreateWithoutNotificationReceiverInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserUncheckedCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemUncheckedCreateNestedManyWithoutUserInput
@@ -1956,6 +2378,8 @@ export type UserUpdateWithoutNotificationSenderInput = {
   groups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUpdateManyWithoutUserNestedInput
@@ -1991,6 +2415,8 @@ export type UserUncheckedUpdateWithoutNotificationSenderInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUncheckedUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUncheckedUpdateManyWithoutUserNestedInput
@@ -2037,6 +2463,8 @@ export type UserUpdateWithoutNotificationReceiverInput = {
   groups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUpdateManyWithoutUserNestedInput
@@ -2072,6 +2500,8 @@ export type UserUncheckedUpdateWithoutNotificationReceiverInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUncheckedUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUncheckedUpdateManyWithoutUserNestedInput
@@ -2107,6 +2537,8 @@ export type UserCreateWithoutPaymentsInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   tags?: Prisma.TagCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemCreateNestedManyWithoutUserInput
@@ -2142,6 +2574,8 @@ export type UserUncheckedCreateWithoutPaymentsInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserUncheckedCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemUncheckedCreateNestedManyWithoutUserInput
@@ -2193,6 +2627,8 @@ export type UserUpdateWithoutPaymentsInput = {
   groups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUpdateManyWithoutUserNestedInput
@@ -2228,6 +2664,8 @@ export type UserUncheckedUpdateWithoutPaymentsInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUncheckedUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUncheckedUpdateManyWithoutUserNestedInput
@@ -2264,6 +2702,8 @@ export type UserCreateWithoutRatingsInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   tags?: Prisma.TagCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemCreateNestedManyWithoutUserInput
@@ -2299,6 +2739,8 @@ export type UserUncheckedCreateWithoutRatingsInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserUncheckedCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemUncheckedCreateNestedManyWithoutUserInput
@@ -2350,6 +2792,8 @@ export type UserUpdateWithoutRatingsInput = {
   groups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUpdateManyWithoutUserNestedInput
@@ -2385,6 +2829,8 @@ export type UserUncheckedUpdateWithoutRatingsInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUncheckedUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUncheckedUpdateManyWithoutUserNestedInput
@@ -2419,6 +2865,8 @@ export type UserCreateWithoutReportSenderInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   tags?: Prisma.TagCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemCreateNestedManyWithoutUserInput
@@ -2454,6 +2902,8 @@ export type UserUncheckedCreateWithoutReportSenderInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserUncheckedCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemUncheckedCreateNestedManyWithoutUserInput
@@ -2494,6 +2944,8 @@ export type UserCreateWithoutReportReportedInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   tags?: Prisma.TagCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemCreateNestedManyWithoutUserInput
@@ -2529,6 +2981,8 @@ export type UserUncheckedCreateWithoutReportReportedInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserUncheckedCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemUncheckedCreateNestedManyWithoutUserInput
@@ -2580,6 +3034,8 @@ export type UserUpdateWithoutReportSenderInput = {
   groups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUpdateManyWithoutUserNestedInput
@@ -2615,6 +3071,8 @@ export type UserUncheckedUpdateWithoutReportSenderInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUncheckedUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUncheckedUpdateManyWithoutUserNestedInput
@@ -2661,6 +3119,8 @@ export type UserUpdateWithoutReportReportedInput = {
   groups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUpdateManyWithoutUserNestedInput
@@ -2696,6 +3156,8 @@ export type UserUncheckedUpdateWithoutReportReportedInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUncheckedUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUncheckedUpdateManyWithoutUserNestedInput
@@ -2731,6 +3193,8 @@ export type UserCreateWithoutSubscriptionsInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   tags?: Prisma.TagCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemCreateNestedManyWithoutUserInput
@@ -2766,6 +3230,8 @@ export type UserUncheckedCreateWithoutSubscriptionsInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserUncheckedCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemUncheckedCreateNestedManyWithoutUserInput
@@ -2817,6 +3283,8 @@ export type UserUpdateWithoutSubscriptionsInput = {
   groups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUpdateManyWithoutUserNestedInput
@@ -2852,6 +3320,8 @@ export type UserUncheckedUpdateWithoutSubscriptionsInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUncheckedUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUncheckedUpdateManyWithoutUserNestedInput
@@ -2888,6 +3358,8 @@ export type UserCreateWithoutTagsInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemCreateNestedManyWithoutUserInput
   ratings?: Prisma.RatingCreateNestedManyWithoutUserInput
@@ -2923,6 +3395,8 @@ export type UserUncheckedCreateWithoutTagsInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserUncheckedCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemUncheckedCreateNestedManyWithoutUserInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutUserInput
@@ -2974,6 +3448,8 @@ export type UserUpdateWithoutTagsInput = {
   groups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUpdateManyWithoutUserNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutUserNestedInput
@@ -3009,6 +3485,8 @@ export type UserUncheckedUpdateWithoutTagsInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUncheckedUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUncheckedUpdateManyWithoutUserNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutUserNestedInput
@@ -3043,6 +3521,8 @@ export type UserCreateWithoutFriendshipSenderInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   tags?: Prisma.TagCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemCreateNestedManyWithoutUserInput
@@ -3078,6 +3558,8 @@ export type UserUncheckedCreateWithoutFriendshipSenderInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserUncheckedCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemUncheckedCreateNestedManyWithoutUserInput
@@ -3118,6 +3600,8 @@ export type UserCreateWithoutFriendshipReceiverInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   tags?: Prisma.TagCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemCreateNestedManyWithoutUserInput
@@ -3153,6 +3637,8 @@ export type UserUncheckedCreateWithoutFriendshipReceiverInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserUncheckedCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemUncheckedCreateNestedManyWithoutUserInput
@@ -3204,6 +3690,8 @@ export type UserUpdateWithoutFriendshipSenderInput = {
   groups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUpdateManyWithoutUserNestedInput
@@ -3239,6 +3727,8 @@ export type UserUncheckedUpdateWithoutFriendshipSenderInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUncheckedUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUncheckedUpdateManyWithoutUserNestedInput
@@ -3285,6 +3775,8 @@ export type UserUpdateWithoutFriendshipReceiverInput = {
   groups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUpdateManyWithoutUserNestedInput
@@ -3320,6 +3812,8 @@ export type UserUncheckedUpdateWithoutFriendshipReceiverInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUncheckedUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUncheckedUpdateManyWithoutUserNestedInput
@@ -3356,6 +3850,8 @@ export type UserCreateWithoutFeedbacksInput = {
   groups?: Prisma.GroupCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListCreateNestedManyWithoutUserInput
   tags?: Prisma.TagCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemCreateNestedManyWithoutUserInput
@@ -3391,6 +3887,8 @@ export type UserUncheckedCreateWithoutFeedbacksInput = {
   groups?: Prisma.GroupUncheckedCreateNestedManyWithoutOwnerInput
   groupMemberships?: Prisma.Group_UserUncheckedCreateNestedManyWithoutUserInput
   groupListsCreated?: Prisma.GroupListUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedCreateNestedManyWithoutCreatorInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedCreateNestedManyWithoutLastAcceptedByInput
   lists?: Prisma.ListUncheckedCreateNestedManyWithoutUserInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUserInput
   userItems?: Prisma.User_ItemUncheckedCreateNestedManyWithoutUserInput
@@ -3442,6 +3940,8 @@ export type UserUpdateWithoutFeedbacksInput = {
   groups?: Prisma.GroupUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUpdateManyWithoutUserNestedInput
@@ -3477,6 +3977,8 @@ export type UserUncheckedUpdateWithoutFeedbacksInput = {
   groups?: Prisma.GroupUncheckedUpdateManyWithoutOwnerNestedInput
   groupMemberships?: Prisma.Group_UserUncheckedUpdateManyWithoutUserNestedInput
   groupListsCreated?: Prisma.GroupListUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsCreated?: Prisma.GroupItemUncheckedUpdateManyWithoutCreatorNestedInput
+  groupItemsLastAccepted?: Prisma.GroupItemUncheckedUpdateManyWithoutLastAcceptedByNestedInput
   lists?: Prisma.ListUncheckedUpdateManyWithoutUserNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutUserNestedInput
   userItems?: Prisma.User_ItemUncheckedUpdateManyWithoutUserNestedInput
@@ -3500,6 +4002,8 @@ export type UserCountOutputType = {
   groups: number
   groupMemberships: number
   groupListsCreated: number
+  groupItemsCreated: number
+  groupItemsLastAccepted: number
   lists: number
   tags: number
   userItems: number
@@ -3519,6 +4023,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   groups?: boolean | UserCountOutputTypeCountGroupsArgs
   groupMemberships?: boolean | UserCountOutputTypeCountGroupMembershipsArgs
   groupListsCreated?: boolean | UserCountOutputTypeCountGroupListsCreatedArgs
+  groupItemsCreated?: boolean | UserCountOutputTypeCountGroupItemsCreatedArgs
+  groupItemsLastAccepted?: boolean | UserCountOutputTypeCountGroupItemsLastAcceptedArgs
   lists?: boolean | UserCountOutputTypeCountListsArgs
   tags?: boolean | UserCountOutputTypeCountTagsArgs
   userItems?: boolean | UserCountOutputTypeCountUserItemsArgs
@@ -3616,6 +4122,20 @@ export type UserCountOutputTypeCountGroupListsCreatedArgs<ExtArgs extends runtim
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountGroupItemsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GroupItemWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountGroupItemsLastAcceptedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GroupItemWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountListsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ListWhereInput
 }
@@ -3678,6 +4198,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   groups?: boolean | Prisma.User$groupsArgs<ExtArgs>
   groupMemberships?: boolean | Prisma.User$groupMembershipsArgs<ExtArgs>
   groupListsCreated?: boolean | Prisma.User$groupListsCreatedArgs<ExtArgs>
+  groupItemsCreated?: boolean | Prisma.User$groupItemsCreatedArgs<ExtArgs>
+  groupItemsLastAccepted?: boolean | Prisma.User$groupItemsLastAcceptedArgs<ExtArgs>
   lists?: boolean | Prisma.User$listsArgs<ExtArgs>
   tags?: boolean | Prisma.User$tagsArgs<ExtArgs>
   userItems?: boolean | Prisma.User$userItemsArgs<ExtArgs>
@@ -3759,6 +4281,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   groups?: boolean | Prisma.User$groupsArgs<ExtArgs>
   groupMemberships?: boolean | Prisma.User$groupMembershipsArgs<ExtArgs>
   groupListsCreated?: boolean | Prisma.User$groupListsCreatedArgs<ExtArgs>
+  groupItemsCreated?: boolean | Prisma.User$groupItemsCreatedArgs<ExtArgs>
+  groupItemsLastAccepted?: boolean | Prisma.User$groupItemsLastAcceptedArgs<ExtArgs>
   lists?: boolean | Prisma.User$listsArgs<ExtArgs>
   tags?: boolean | Prisma.User$tagsArgs<ExtArgs>
   userItems?: boolean | Prisma.User$userItemsArgs<ExtArgs>
@@ -3783,6 +4307,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     groups: Prisma.$GroupPayload<ExtArgs>[]
     groupMemberships: Prisma.$Group_UserPayload<ExtArgs>[]
     groupListsCreated: Prisma.$GroupListPayload<ExtArgs>[]
+    groupItemsCreated: Prisma.$GroupItemPayload<ExtArgs>[]
+    groupItemsLastAccepted: Prisma.$GroupItemPayload<ExtArgs>[]
     lists: Prisma.$ListPayload<ExtArgs>[]
     tags: Prisma.$TagPayload<ExtArgs>[]
     userItems: Prisma.$User_ItemPayload<ExtArgs>[]
@@ -4212,6 +4738,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   groups<T extends Prisma.User$groupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$groupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   groupMemberships<T extends Prisma.User$groupMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$groupMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$Group_UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   groupListsCreated<T extends Prisma.User$groupListsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$groupListsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupListPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  groupItemsCreated<T extends Prisma.User$groupItemsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$groupItemsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  groupItemsLastAccepted<T extends Prisma.User$groupItemsLastAcceptedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$groupItemsLastAcceptedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   lists<T extends Prisma.User$listsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$listsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ListPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tags<T extends Prisma.User$tagsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tagsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   userItems<T extends Prisma.User$userItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$userItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$User_ItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4917,6 +5445,54 @@ export type User$groupListsCreatedArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.GroupListScalarFieldEnum | Prisma.GroupListScalarFieldEnum[]
+}
+
+/**
+ * User.groupItemsCreated
+ */
+export type User$groupItemsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GroupItem
+   */
+  select?: Prisma.GroupItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GroupItem
+   */
+  omit?: Prisma.GroupItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GroupItemInclude<ExtArgs> | null
+  where?: Prisma.GroupItemWhereInput
+  orderBy?: Prisma.GroupItemOrderByWithRelationInput | Prisma.GroupItemOrderByWithRelationInput[]
+  cursor?: Prisma.GroupItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GroupItemScalarFieldEnum | Prisma.GroupItemScalarFieldEnum[]
+}
+
+/**
+ * User.groupItemsLastAccepted
+ */
+export type User$groupItemsLastAcceptedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GroupItem
+   */
+  select?: Prisma.GroupItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GroupItem
+   */
+  omit?: Prisma.GroupItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GroupItemInclude<ExtArgs> | null
+  where?: Prisma.GroupItemWhereInput
+  orderBy?: Prisma.GroupItemOrderByWithRelationInput | Prisma.GroupItemOrderByWithRelationInput[]
+  cursor?: Prisma.GroupItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GroupItemScalarFieldEnum | Prisma.GroupItemScalarFieldEnum[]
 }
 
 /**

@@ -55,6 +55,8 @@ export const ModelName = {
   Group: 'Group',
   Group_User: 'Group_User',
   GroupList: 'GroupList',
+  GroupItem: 'GroupItem',
+  GroupItem_UserItem: 'GroupItem_UserItem',
   GroupChallenge: 'GroupChallenge',
   GroupUser_Challenge: 'GroupUser_Challenge',
   User_Item: 'User_Item',
@@ -142,6 +144,36 @@ export const GroupListScalarFieldEnum = {
 } as const
 
 export type GroupListScalarFieldEnum = (typeof GroupListScalarFieldEnum)[keyof typeof GroupListScalarFieldEnum]
+
+
+export const GroupItemScalarFieldEnum = {
+  id: 'id',
+  groupListId: 'groupListId',
+  creatorId: 'creatorId',
+  name: 'name',
+  description: 'description',
+  categoryId: 'categoryId',
+  count: 'count',
+  skippedCount: 'skippedCount',
+  acceptedCount: 'acceptedCount',
+  lastAcceptedAt: 'lastAcceptedAt',
+  lastAcceptedById: 'lastAcceptedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GroupItemScalarFieldEnum = (typeof GroupItemScalarFieldEnum)[keyof typeof GroupItemScalarFieldEnum]
+
+
+export const GroupItem_UserItemScalarFieldEnum = {
+  id: 'id',
+  groupItemId: 'groupItemId',
+  groupListId: 'groupListId',
+  userItemId: 'userItemId',
+  createdAt: 'createdAt'
+} as const
+
+export type GroupItem_UserItemScalarFieldEnum = (typeof GroupItem_UserItemScalarFieldEnum)[keyof typeof GroupItem_UserItemScalarFieldEnum]
 
 
 export const GroupChallengeScalarFieldEnum = {
@@ -261,6 +293,7 @@ export const NotificationScalarFieldEnum = {
   senderId: 'senderId',
   receiverId: 'receiverId',
   groupId: 'groupId',
+  groupListId: 'groupListId',
   challengeId: 'challengeId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

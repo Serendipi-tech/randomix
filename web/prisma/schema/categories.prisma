@@ -6,6 +6,7 @@ model Category {
     icon String
 
     items                User_Item[] // item personali con questa categoria
+    groupItems           GroupItem[] // GroupItem che usano questa categoria
     includedInCategories ListCategory[] // macro-categorie che includono questa categoria
     challenges           GroupChallenge[] // sfide che richiedono questa categoria
 

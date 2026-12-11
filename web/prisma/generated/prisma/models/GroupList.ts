@@ -217,8 +217,10 @@ export type GroupListWhereInput = {
   creator?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   group?: Prisma.XOR<Prisma.GroupScalarRelationFilter, Prisma.GroupWhereInput>
   memberLists?: Prisma.ListListRelationFilter
+  groupItems?: Prisma.GroupItemListRelationFilter
   listCategories?: Prisma.ListCategoryListRelationFilter
   connectedChallenges?: Prisma.GroupChallengeListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
 }
 
 export type GroupListOrderByWithRelationInput = {
@@ -234,8 +236,10 @@ export type GroupListOrderByWithRelationInput = {
   creator?: Prisma.UserOrderByWithRelationInput
   group?: Prisma.GroupOrderByWithRelationInput
   memberLists?: Prisma.ListOrderByRelationAggregateInput
+  groupItems?: Prisma.GroupItemOrderByRelationAggregateInput
   listCategories?: Prisma.ListCategoryOrderByRelationAggregateInput
   connectedChallenges?: Prisma.GroupChallengeOrderByRelationAggregateInput
+  notifications?: Prisma.NotificationOrderByRelationAggregateInput
 }
 
 export type GroupListWhereUniqueInput = Prisma.AtLeast<{
@@ -254,8 +258,10 @@ export type GroupListWhereUniqueInput = Prisma.AtLeast<{
   creator?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   group?: Prisma.XOR<Prisma.GroupScalarRelationFilter, Prisma.GroupWhereInput>
   memberLists?: Prisma.ListListRelationFilter
+  groupItems?: Prisma.GroupItemListRelationFilter
   listCategories?: Prisma.ListCategoryListRelationFilter
   connectedChallenges?: Prisma.GroupChallengeListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
 }, "id">
 
 export type GroupListOrderByWithAggregationInput = {
@@ -299,8 +305,10 @@ export type GroupListCreateInput = {
   creator?: Prisma.UserCreateNestedOneWithoutGroupListsCreatedInput
   group: Prisma.GroupCreateNestedOneWithoutGroupListsInput
   memberLists?: Prisma.ListCreateNestedManyWithoutGroupListsInput
+  groupItems?: Prisma.GroupItemCreateNestedManyWithoutGroupListInput
   listCategories?: Prisma.ListCategoryCreateNestedManyWithoutGroupListsInput
   connectedChallenges?: Prisma.GroupChallengeCreateNestedManyWithoutAllowedListsInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutGroupListInput
 }
 
 export type GroupListUncheckedCreateInput = {
@@ -314,8 +322,10 @@ export type GroupListUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberLists?: Prisma.ListUncheckedCreateNestedManyWithoutGroupListsInput
+  groupItems?: Prisma.GroupItemUncheckedCreateNestedManyWithoutGroupListInput
   listCategories?: Prisma.ListCategoryUncheckedCreateNestedManyWithoutGroupListsInput
   connectedChallenges?: Prisma.GroupChallengeUncheckedCreateNestedManyWithoutAllowedListsInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutGroupListInput
 }
 
 export type GroupListUpdateInput = {
@@ -329,8 +339,10 @@ export type GroupListUpdateInput = {
   creator?: Prisma.UserUpdateOneWithoutGroupListsCreatedNestedInput
   group?: Prisma.GroupUpdateOneRequiredWithoutGroupListsNestedInput
   memberLists?: Prisma.ListUpdateManyWithoutGroupListsNestedInput
+  groupItems?: Prisma.GroupItemUpdateManyWithoutGroupListNestedInput
   listCategories?: Prisma.ListCategoryUpdateManyWithoutGroupListsNestedInput
   connectedChallenges?: Prisma.GroupChallengeUpdateManyWithoutAllowedListsNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutGroupListNestedInput
 }
 
 export type GroupListUncheckedUpdateInput = {
@@ -344,8 +356,10 @@ export type GroupListUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberLists?: Prisma.ListUncheckedUpdateManyWithoutGroupListsNestedInput
+  groupItems?: Prisma.GroupItemUncheckedUpdateManyWithoutGroupListNestedInput
   listCategories?: Prisma.ListCategoryUncheckedUpdateManyWithoutGroupListsNestedInput
   connectedChallenges?: Prisma.GroupChallengeUncheckedUpdateManyWithoutAllowedListsNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutGroupListNestedInput
 }
 
 export type GroupListCreateManyInput = {
@@ -428,6 +442,16 @@ export type GroupListMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type GroupListScalarRelationFilter = {
+  is?: Prisma.GroupListWhereInput
+  isNot?: Prisma.GroupListWhereInput
+}
+
+export type GroupListNullableScalarRelationFilter = {
+  is?: Prisma.GroupListWhereInput | null
+  isNot?: Prisma.GroupListWhereInput | null
+}
+
 export type GroupListCreateNestedManyWithoutGroupInput = {
   create?: Prisma.XOR<Prisma.GroupListCreateWithoutGroupInput, Prisma.GroupListUncheckedCreateWithoutGroupInput> | Prisma.GroupListCreateWithoutGroupInput[] | Prisma.GroupListUncheckedCreateWithoutGroupInput[]
   connectOrCreate?: Prisma.GroupListCreateOrConnectWithoutGroupInput | Prisma.GroupListCreateOrConnectWithoutGroupInput[]
@@ -468,6 +492,20 @@ export type GroupListUncheckedUpdateManyWithoutGroupNestedInput = {
   update?: Prisma.GroupListUpdateWithWhereUniqueWithoutGroupInput | Prisma.GroupListUpdateWithWhereUniqueWithoutGroupInput[]
   updateMany?: Prisma.GroupListUpdateManyWithWhereWithoutGroupInput | Prisma.GroupListUpdateManyWithWhereWithoutGroupInput[]
   deleteMany?: Prisma.GroupListScalarWhereInput | Prisma.GroupListScalarWhereInput[]
+}
+
+export type GroupListCreateNestedOneWithoutGroupItemsInput = {
+  create?: Prisma.XOR<Prisma.GroupListCreateWithoutGroupItemsInput, Prisma.GroupListUncheckedCreateWithoutGroupItemsInput>
+  connectOrCreate?: Prisma.GroupListCreateOrConnectWithoutGroupItemsInput
+  connect?: Prisma.GroupListWhereUniqueInput
+}
+
+export type GroupListUpdateOneRequiredWithoutGroupItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.GroupListCreateWithoutGroupItemsInput, Prisma.GroupListUncheckedCreateWithoutGroupItemsInput>
+  connectOrCreate?: Prisma.GroupListCreateOrConnectWithoutGroupItemsInput
+  upsert?: Prisma.GroupListUpsertWithoutGroupItemsInput
+  connect?: Prisma.GroupListWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GroupListUpdateToOneWithWhereWithoutGroupItemsInput, Prisma.GroupListUpdateWithoutGroupItemsInput>, Prisma.GroupListUncheckedUpdateWithoutGroupItemsInput>
 }
 
 export type GroupListCreateNestedManyWithoutConnectedChallengesInput = {
@@ -584,6 +622,22 @@ export type GroupListUncheckedUpdateManyWithoutListCategoriesNestedInput = {
   deleteMany?: Prisma.GroupListScalarWhereInput | Prisma.GroupListScalarWhereInput[]
 }
 
+export type GroupListCreateNestedOneWithoutNotificationsInput = {
+  create?: Prisma.XOR<Prisma.GroupListCreateWithoutNotificationsInput, Prisma.GroupListUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.GroupListCreateOrConnectWithoutNotificationsInput
+  connect?: Prisma.GroupListWhereUniqueInput
+}
+
+export type GroupListUpdateOneWithoutNotificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.GroupListCreateWithoutNotificationsInput, Prisma.GroupListUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.GroupListCreateOrConnectWithoutNotificationsInput
+  upsert?: Prisma.GroupListUpsertWithoutNotificationsInput
+  disconnect?: Prisma.GroupListWhereInput | boolean
+  delete?: Prisma.GroupListWhereInput | boolean
+  connect?: Prisma.GroupListWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GroupListUpdateToOneWithWhereWithoutNotificationsInput, Prisma.GroupListUpdateWithoutNotificationsInput>, Prisma.GroupListUncheckedUpdateWithoutNotificationsInput>
+}
+
 export type GroupListCreateNestedManyWithoutCreatorInput = {
   create?: Prisma.XOR<Prisma.GroupListCreateWithoutCreatorInput, Prisma.GroupListUncheckedCreateWithoutCreatorInput> | Prisma.GroupListCreateWithoutCreatorInput[] | Prisma.GroupListUncheckedCreateWithoutCreatorInput[]
   connectOrCreate?: Prisma.GroupListCreateOrConnectWithoutCreatorInput | Prisma.GroupListCreateOrConnectWithoutCreatorInput[]
@@ -636,8 +690,10 @@ export type GroupListCreateWithoutGroupInput = {
   updatedAt?: Date | string
   creator?: Prisma.UserCreateNestedOneWithoutGroupListsCreatedInput
   memberLists?: Prisma.ListCreateNestedManyWithoutGroupListsInput
+  groupItems?: Prisma.GroupItemCreateNestedManyWithoutGroupListInput
   listCategories?: Prisma.ListCategoryCreateNestedManyWithoutGroupListsInput
   connectedChallenges?: Prisma.GroupChallengeCreateNestedManyWithoutAllowedListsInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutGroupListInput
 }
 
 export type GroupListUncheckedCreateWithoutGroupInput = {
@@ -650,8 +706,10 @@ export type GroupListUncheckedCreateWithoutGroupInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberLists?: Prisma.ListUncheckedCreateNestedManyWithoutGroupListsInput
+  groupItems?: Prisma.GroupItemUncheckedCreateNestedManyWithoutGroupListInput
   listCategories?: Prisma.ListCategoryUncheckedCreateNestedManyWithoutGroupListsInput
   connectedChallenges?: Prisma.GroupChallengeUncheckedCreateNestedManyWithoutAllowedListsInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutGroupListInput
 }
 
 export type GroupListCreateOrConnectWithoutGroupInput = {
@@ -695,7 +753,7 @@ export type GroupListScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"GroupList"> | Date | string
 }
 
-export type GroupListCreateWithoutConnectedChallengesInput = {
+export type GroupListCreateWithoutGroupItemsInput = {
   id?: string
   name: string
   icon: string
@@ -707,6 +765,88 @@ export type GroupListCreateWithoutConnectedChallengesInput = {
   group: Prisma.GroupCreateNestedOneWithoutGroupListsInput
   memberLists?: Prisma.ListCreateNestedManyWithoutGroupListsInput
   listCategories?: Prisma.ListCategoryCreateNestedManyWithoutGroupListsInput
+  connectedChallenges?: Prisma.GroupChallengeCreateNestedManyWithoutAllowedListsInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutGroupListInput
+}
+
+export type GroupListUncheckedCreateWithoutGroupItemsInput = {
+  id?: string
+  creatorId?: string | null
+  name: string
+  icon: string
+  color: string
+  description?: string | null
+  groupId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberLists?: Prisma.ListUncheckedCreateNestedManyWithoutGroupListsInput
+  listCategories?: Prisma.ListCategoryUncheckedCreateNestedManyWithoutGroupListsInput
+  connectedChallenges?: Prisma.GroupChallengeUncheckedCreateNestedManyWithoutAllowedListsInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutGroupListInput
+}
+
+export type GroupListCreateOrConnectWithoutGroupItemsInput = {
+  where: Prisma.GroupListWhereUniqueInput
+  create: Prisma.XOR<Prisma.GroupListCreateWithoutGroupItemsInput, Prisma.GroupListUncheckedCreateWithoutGroupItemsInput>
+}
+
+export type GroupListUpsertWithoutGroupItemsInput = {
+  update: Prisma.XOR<Prisma.GroupListUpdateWithoutGroupItemsInput, Prisma.GroupListUncheckedUpdateWithoutGroupItemsInput>
+  create: Prisma.XOR<Prisma.GroupListCreateWithoutGroupItemsInput, Prisma.GroupListUncheckedCreateWithoutGroupItemsInput>
+  where?: Prisma.GroupListWhereInput
+}
+
+export type GroupListUpdateToOneWithWhereWithoutGroupItemsInput = {
+  where?: Prisma.GroupListWhereInput
+  data: Prisma.XOR<Prisma.GroupListUpdateWithoutGroupItemsInput, Prisma.GroupListUncheckedUpdateWithoutGroupItemsInput>
+}
+
+export type GroupListUpdateWithoutGroupItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.StringFieldUpdateOperationsInput | string
+  color?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creator?: Prisma.UserUpdateOneWithoutGroupListsCreatedNestedInput
+  group?: Prisma.GroupUpdateOneRequiredWithoutGroupListsNestedInput
+  memberLists?: Prisma.ListUpdateManyWithoutGroupListsNestedInput
+  listCategories?: Prisma.ListCategoryUpdateManyWithoutGroupListsNestedInput
+  connectedChallenges?: Prisma.GroupChallengeUpdateManyWithoutAllowedListsNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutGroupListNestedInput
+}
+
+export type GroupListUncheckedUpdateWithoutGroupItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.StringFieldUpdateOperationsInput | string
+  color?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groupId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberLists?: Prisma.ListUncheckedUpdateManyWithoutGroupListsNestedInput
+  listCategories?: Prisma.ListCategoryUncheckedUpdateManyWithoutGroupListsNestedInput
+  connectedChallenges?: Prisma.GroupChallengeUncheckedUpdateManyWithoutAllowedListsNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutGroupListNestedInput
+}
+
+export type GroupListCreateWithoutConnectedChallengesInput = {
+  id?: string
+  name: string
+  icon: string
+  color: string
+  description?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  creator?: Prisma.UserCreateNestedOneWithoutGroupListsCreatedInput
+  group: Prisma.GroupCreateNestedOneWithoutGroupListsInput
+  memberLists?: Prisma.ListCreateNestedManyWithoutGroupListsInput
+  groupItems?: Prisma.GroupItemCreateNestedManyWithoutGroupListInput
+  listCategories?: Prisma.ListCategoryCreateNestedManyWithoutGroupListsInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutGroupListInput
 }
 
 export type GroupListUncheckedCreateWithoutConnectedChallengesInput = {
@@ -720,7 +860,9 @@ export type GroupListUncheckedCreateWithoutConnectedChallengesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberLists?: Prisma.ListUncheckedCreateNestedManyWithoutGroupListsInput
+  groupItems?: Prisma.GroupItemUncheckedCreateNestedManyWithoutGroupListInput
   listCategories?: Prisma.ListCategoryUncheckedCreateNestedManyWithoutGroupListsInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutGroupListInput
 }
 
 export type GroupListCreateOrConnectWithoutConnectedChallengesInput = {
@@ -754,8 +896,10 @@ export type GroupListCreateWithoutMemberListsInput = {
   updatedAt?: Date | string
   creator?: Prisma.UserCreateNestedOneWithoutGroupListsCreatedInput
   group: Prisma.GroupCreateNestedOneWithoutGroupListsInput
+  groupItems?: Prisma.GroupItemCreateNestedManyWithoutGroupListInput
   listCategories?: Prisma.ListCategoryCreateNestedManyWithoutGroupListsInput
   connectedChallenges?: Prisma.GroupChallengeCreateNestedManyWithoutAllowedListsInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutGroupListInput
 }
 
 export type GroupListUncheckedCreateWithoutMemberListsInput = {
@@ -768,8 +912,10 @@ export type GroupListUncheckedCreateWithoutMemberListsInput = {
   groupId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  groupItems?: Prisma.GroupItemUncheckedCreateNestedManyWithoutGroupListInput
   listCategories?: Prisma.ListCategoryUncheckedCreateNestedManyWithoutGroupListsInput
   connectedChallenges?: Prisma.GroupChallengeUncheckedCreateNestedManyWithoutAllowedListsInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutGroupListInput
 }
 
 export type GroupListCreateOrConnectWithoutMemberListsInput = {
@@ -804,7 +950,9 @@ export type GroupListCreateWithoutListCategoriesInput = {
   creator?: Prisma.UserCreateNestedOneWithoutGroupListsCreatedInput
   group: Prisma.GroupCreateNestedOneWithoutGroupListsInput
   memberLists?: Prisma.ListCreateNestedManyWithoutGroupListsInput
+  groupItems?: Prisma.GroupItemCreateNestedManyWithoutGroupListInput
   connectedChallenges?: Prisma.GroupChallengeCreateNestedManyWithoutAllowedListsInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutGroupListInput
 }
 
 export type GroupListUncheckedCreateWithoutListCategoriesInput = {
@@ -818,7 +966,9 @@ export type GroupListUncheckedCreateWithoutListCategoriesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberLists?: Prisma.ListUncheckedCreateNestedManyWithoutGroupListsInput
+  groupItems?: Prisma.GroupItemUncheckedCreateNestedManyWithoutGroupListInput
   connectedChallenges?: Prisma.GroupChallengeUncheckedCreateNestedManyWithoutAllowedListsInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutGroupListInput
 }
 
 export type GroupListCreateOrConnectWithoutListCategoriesInput = {
@@ -842,6 +992,86 @@ export type GroupListUpdateManyWithWhereWithoutListCategoriesInput = {
   data: Prisma.XOR<Prisma.GroupListUpdateManyMutationInput, Prisma.GroupListUncheckedUpdateManyWithoutListCategoriesInput>
 }
 
+export type GroupListCreateWithoutNotificationsInput = {
+  id?: string
+  name: string
+  icon: string
+  color: string
+  description?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  creator?: Prisma.UserCreateNestedOneWithoutGroupListsCreatedInput
+  group: Prisma.GroupCreateNestedOneWithoutGroupListsInput
+  memberLists?: Prisma.ListCreateNestedManyWithoutGroupListsInput
+  groupItems?: Prisma.GroupItemCreateNestedManyWithoutGroupListInput
+  listCategories?: Prisma.ListCategoryCreateNestedManyWithoutGroupListsInput
+  connectedChallenges?: Prisma.GroupChallengeCreateNestedManyWithoutAllowedListsInput
+}
+
+export type GroupListUncheckedCreateWithoutNotificationsInput = {
+  id?: string
+  creatorId?: string | null
+  name: string
+  icon: string
+  color: string
+  description?: string | null
+  groupId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberLists?: Prisma.ListUncheckedCreateNestedManyWithoutGroupListsInput
+  groupItems?: Prisma.GroupItemUncheckedCreateNestedManyWithoutGroupListInput
+  listCategories?: Prisma.ListCategoryUncheckedCreateNestedManyWithoutGroupListsInput
+  connectedChallenges?: Prisma.GroupChallengeUncheckedCreateNestedManyWithoutAllowedListsInput
+}
+
+export type GroupListCreateOrConnectWithoutNotificationsInput = {
+  where: Prisma.GroupListWhereUniqueInput
+  create: Prisma.XOR<Prisma.GroupListCreateWithoutNotificationsInput, Prisma.GroupListUncheckedCreateWithoutNotificationsInput>
+}
+
+export type GroupListUpsertWithoutNotificationsInput = {
+  update: Prisma.XOR<Prisma.GroupListUpdateWithoutNotificationsInput, Prisma.GroupListUncheckedUpdateWithoutNotificationsInput>
+  create: Prisma.XOR<Prisma.GroupListCreateWithoutNotificationsInput, Prisma.GroupListUncheckedCreateWithoutNotificationsInput>
+  where?: Prisma.GroupListWhereInput
+}
+
+export type GroupListUpdateToOneWithWhereWithoutNotificationsInput = {
+  where?: Prisma.GroupListWhereInput
+  data: Prisma.XOR<Prisma.GroupListUpdateWithoutNotificationsInput, Prisma.GroupListUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type GroupListUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.StringFieldUpdateOperationsInput | string
+  color?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creator?: Prisma.UserUpdateOneWithoutGroupListsCreatedNestedInput
+  group?: Prisma.GroupUpdateOneRequiredWithoutGroupListsNestedInput
+  memberLists?: Prisma.ListUpdateManyWithoutGroupListsNestedInput
+  groupItems?: Prisma.GroupItemUpdateManyWithoutGroupListNestedInput
+  listCategories?: Prisma.ListCategoryUpdateManyWithoutGroupListsNestedInput
+  connectedChallenges?: Prisma.GroupChallengeUpdateManyWithoutAllowedListsNestedInput
+}
+
+export type GroupListUncheckedUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  creatorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.StringFieldUpdateOperationsInput | string
+  color?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groupId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberLists?: Prisma.ListUncheckedUpdateManyWithoutGroupListsNestedInput
+  groupItems?: Prisma.GroupItemUncheckedUpdateManyWithoutGroupListNestedInput
+  listCategories?: Prisma.ListCategoryUncheckedUpdateManyWithoutGroupListsNestedInput
+  connectedChallenges?: Prisma.GroupChallengeUncheckedUpdateManyWithoutAllowedListsNestedInput
+}
+
 export type GroupListCreateWithoutCreatorInput = {
   id?: string
   name: string
@@ -852,8 +1082,10 @@ export type GroupListCreateWithoutCreatorInput = {
   updatedAt?: Date | string
   group: Prisma.GroupCreateNestedOneWithoutGroupListsInput
   memberLists?: Prisma.ListCreateNestedManyWithoutGroupListsInput
+  groupItems?: Prisma.GroupItemCreateNestedManyWithoutGroupListInput
   listCategories?: Prisma.ListCategoryCreateNestedManyWithoutGroupListsInput
   connectedChallenges?: Prisma.GroupChallengeCreateNestedManyWithoutAllowedListsInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutGroupListInput
 }
 
 export type GroupListUncheckedCreateWithoutCreatorInput = {
@@ -866,8 +1098,10 @@ export type GroupListUncheckedCreateWithoutCreatorInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberLists?: Prisma.ListUncheckedCreateNestedManyWithoutGroupListsInput
+  groupItems?: Prisma.GroupItemUncheckedCreateNestedManyWithoutGroupListInput
   listCategories?: Prisma.ListCategoryUncheckedCreateNestedManyWithoutGroupListsInput
   connectedChallenges?: Prisma.GroupChallengeUncheckedCreateNestedManyWithoutAllowedListsInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutGroupListInput
 }
 
 export type GroupListCreateOrConnectWithoutCreatorInput = {
@@ -917,8 +1151,10 @@ export type GroupListUpdateWithoutGroupInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creator?: Prisma.UserUpdateOneWithoutGroupListsCreatedNestedInput
   memberLists?: Prisma.ListUpdateManyWithoutGroupListsNestedInput
+  groupItems?: Prisma.GroupItemUpdateManyWithoutGroupListNestedInput
   listCategories?: Prisma.ListCategoryUpdateManyWithoutGroupListsNestedInput
   connectedChallenges?: Prisma.GroupChallengeUpdateManyWithoutAllowedListsNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutGroupListNestedInput
 }
 
 export type GroupListUncheckedUpdateWithoutGroupInput = {
@@ -931,8 +1167,10 @@ export type GroupListUncheckedUpdateWithoutGroupInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberLists?: Prisma.ListUncheckedUpdateManyWithoutGroupListsNestedInput
+  groupItems?: Prisma.GroupItemUncheckedUpdateManyWithoutGroupListNestedInput
   listCategories?: Prisma.ListCategoryUncheckedUpdateManyWithoutGroupListsNestedInput
   connectedChallenges?: Prisma.GroupChallengeUncheckedUpdateManyWithoutAllowedListsNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutGroupListNestedInput
 }
 
 export type GroupListUncheckedUpdateManyWithoutGroupInput = {
@@ -957,7 +1195,9 @@ export type GroupListUpdateWithoutConnectedChallengesInput = {
   creator?: Prisma.UserUpdateOneWithoutGroupListsCreatedNestedInput
   group?: Prisma.GroupUpdateOneRequiredWithoutGroupListsNestedInput
   memberLists?: Prisma.ListUpdateManyWithoutGroupListsNestedInput
+  groupItems?: Prisma.GroupItemUpdateManyWithoutGroupListNestedInput
   listCategories?: Prisma.ListCategoryUpdateManyWithoutGroupListsNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutGroupListNestedInput
 }
 
 export type GroupListUncheckedUpdateWithoutConnectedChallengesInput = {
@@ -971,7 +1211,9 @@ export type GroupListUncheckedUpdateWithoutConnectedChallengesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberLists?: Prisma.ListUncheckedUpdateManyWithoutGroupListsNestedInput
+  groupItems?: Prisma.GroupItemUncheckedUpdateManyWithoutGroupListNestedInput
   listCategories?: Prisma.ListCategoryUncheckedUpdateManyWithoutGroupListsNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutGroupListNestedInput
 }
 
 export type GroupListUncheckedUpdateManyWithoutConnectedChallengesInput = {
@@ -996,8 +1238,10 @@ export type GroupListUpdateWithoutMemberListsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creator?: Prisma.UserUpdateOneWithoutGroupListsCreatedNestedInput
   group?: Prisma.GroupUpdateOneRequiredWithoutGroupListsNestedInput
+  groupItems?: Prisma.GroupItemUpdateManyWithoutGroupListNestedInput
   listCategories?: Prisma.ListCategoryUpdateManyWithoutGroupListsNestedInput
   connectedChallenges?: Prisma.GroupChallengeUpdateManyWithoutAllowedListsNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutGroupListNestedInput
 }
 
 export type GroupListUncheckedUpdateWithoutMemberListsInput = {
@@ -1010,8 +1254,10 @@ export type GroupListUncheckedUpdateWithoutMemberListsInput = {
   groupId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  groupItems?: Prisma.GroupItemUncheckedUpdateManyWithoutGroupListNestedInput
   listCategories?: Prisma.ListCategoryUncheckedUpdateManyWithoutGroupListsNestedInput
   connectedChallenges?: Prisma.GroupChallengeUncheckedUpdateManyWithoutAllowedListsNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutGroupListNestedInput
 }
 
 export type GroupListUncheckedUpdateManyWithoutMemberListsInput = {
@@ -1037,7 +1283,9 @@ export type GroupListUpdateWithoutListCategoriesInput = {
   creator?: Prisma.UserUpdateOneWithoutGroupListsCreatedNestedInput
   group?: Prisma.GroupUpdateOneRequiredWithoutGroupListsNestedInput
   memberLists?: Prisma.ListUpdateManyWithoutGroupListsNestedInput
+  groupItems?: Prisma.GroupItemUpdateManyWithoutGroupListNestedInput
   connectedChallenges?: Prisma.GroupChallengeUpdateManyWithoutAllowedListsNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutGroupListNestedInput
 }
 
 export type GroupListUncheckedUpdateWithoutListCategoriesInput = {
@@ -1051,7 +1299,9 @@ export type GroupListUncheckedUpdateWithoutListCategoriesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberLists?: Prisma.ListUncheckedUpdateManyWithoutGroupListsNestedInput
+  groupItems?: Prisma.GroupItemUncheckedUpdateManyWithoutGroupListNestedInput
   connectedChallenges?: Prisma.GroupChallengeUncheckedUpdateManyWithoutAllowedListsNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutGroupListNestedInput
 }
 
 export type GroupListUncheckedUpdateManyWithoutListCategoriesInput = {
@@ -1087,8 +1337,10 @@ export type GroupListUpdateWithoutCreatorInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   group?: Prisma.GroupUpdateOneRequiredWithoutGroupListsNestedInput
   memberLists?: Prisma.ListUpdateManyWithoutGroupListsNestedInput
+  groupItems?: Prisma.GroupItemUpdateManyWithoutGroupListNestedInput
   listCategories?: Prisma.ListCategoryUpdateManyWithoutGroupListsNestedInput
   connectedChallenges?: Prisma.GroupChallengeUpdateManyWithoutAllowedListsNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutGroupListNestedInput
 }
 
 export type GroupListUncheckedUpdateWithoutCreatorInput = {
@@ -1101,8 +1353,10 @@ export type GroupListUncheckedUpdateWithoutCreatorInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberLists?: Prisma.ListUncheckedUpdateManyWithoutGroupListsNestedInput
+  groupItems?: Prisma.GroupItemUncheckedUpdateManyWithoutGroupListNestedInput
   listCategories?: Prisma.ListCategoryUncheckedUpdateManyWithoutGroupListsNestedInput
   connectedChallenges?: Prisma.GroupChallengeUncheckedUpdateManyWithoutAllowedListsNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutGroupListNestedInput
 }
 
 export type GroupListUncheckedUpdateManyWithoutCreatorInput = {
@@ -1123,14 +1377,18 @@ export type GroupListUncheckedUpdateManyWithoutCreatorInput = {
 
 export type GroupListCountOutputType = {
   memberLists: number
+  groupItems: number
   listCategories: number
   connectedChallenges: number
+  notifications: number
 }
 
 export type GroupListCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memberLists?: boolean | GroupListCountOutputTypeCountMemberListsArgs
+  groupItems?: boolean | GroupListCountOutputTypeCountGroupItemsArgs
   listCategories?: boolean | GroupListCountOutputTypeCountListCategoriesArgs
   connectedChallenges?: boolean | GroupListCountOutputTypeCountConnectedChallengesArgs
+  notifications?: boolean | GroupListCountOutputTypeCountNotificationsArgs
 }
 
 /**
@@ -1153,6 +1411,13 @@ export type GroupListCountOutputTypeCountMemberListsArgs<ExtArgs extends runtime
 /**
  * GroupListCountOutputType without action
  */
+export type GroupListCountOutputTypeCountGroupItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GroupItemWhereInput
+}
+
+/**
+ * GroupListCountOutputType without action
+ */
 export type GroupListCountOutputTypeCountListCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ListCategoryWhereInput
 }
@@ -1162,6 +1427,13 @@ export type GroupListCountOutputTypeCountListCategoriesArgs<ExtArgs extends runt
  */
 export type GroupListCountOutputTypeCountConnectedChallengesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.GroupChallengeWhereInput
+}
+
+/**
+ * GroupListCountOutputType without action
+ */
+export type GroupListCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificationWhereInput
 }
 
 
@@ -1178,8 +1450,10 @@ export type GroupListSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   creator?: boolean | Prisma.GroupList$creatorArgs<ExtArgs>
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
   memberLists?: boolean | Prisma.GroupList$memberListsArgs<ExtArgs>
+  groupItems?: boolean | Prisma.GroupList$groupItemsArgs<ExtArgs>
   listCategories?: boolean | Prisma.GroupList$listCategoriesArgs<ExtArgs>
   connectedChallenges?: boolean | Prisma.GroupList$connectedChallengesArgs<ExtArgs>
+  notifications?: boolean | Prisma.GroupList$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.GroupListCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["groupList"]>
 
@@ -1228,8 +1502,10 @@ export type GroupListInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   creator?: boolean | Prisma.GroupList$creatorArgs<ExtArgs>
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
   memberLists?: boolean | Prisma.GroupList$memberListsArgs<ExtArgs>
+  groupItems?: boolean | Prisma.GroupList$groupItemsArgs<ExtArgs>
   listCategories?: boolean | Prisma.GroupList$listCategoriesArgs<ExtArgs>
   connectedChallenges?: boolean | Prisma.GroupList$connectedChallengesArgs<ExtArgs>
+  notifications?: boolean | Prisma.GroupList$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.GroupListCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type GroupListIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1247,8 +1523,10 @@ export type $GroupListPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     creator: Prisma.$UserPayload<ExtArgs> | null
     group: Prisma.$GroupPayload<ExtArgs>
     memberLists: Prisma.$ListPayload<ExtArgs>[]
+    groupItems: Prisma.$GroupItemPayload<ExtArgs>[]
     listCategories: Prisma.$ListCategoryPayload<ExtArgs>[]
     connectedChallenges: Prisma.$GroupChallengePayload<ExtArgs>[]
+    notifications: Prisma.$NotificationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1657,8 +1935,10 @@ export interface Prisma__GroupListClient<T, Null = never, ExtArgs extends runtim
   creator<T extends Prisma.GroupList$creatorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GroupList$creatorArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   group<T extends Prisma.GroupDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GroupDefaultArgs<ExtArgs>>): Prisma.Prisma__GroupClient<runtime.Types.Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   memberLists<T extends Prisma.GroupList$memberListsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GroupList$memberListsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ListPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  groupItems<T extends Prisma.GroupList$groupItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GroupList$groupItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   listCategories<T extends Prisma.GroupList$listCategoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GroupList$listCategoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ListCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   connectedChallenges<T extends Prisma.GroupList$connectedChallengesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GroupList$connectedChallengesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupChallengePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notifications<T extends Prisma.GroupList$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GroupList$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2141,6 +2421,30 @@ export type GroupList$memberListsArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * GroupList.groupItems
+ */
+export type GroupList$groupItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GroupItem
+   */
+  select?: Prisma.GroupItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GroupItem
+   */
+  omit?: Prisma.GroupItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GroupItemInclude<ExtArgs> | null
+  where?: Prisma.GroupItemWhereInput
+  orderBy?: Prisma.GroupItemOrderByWithRelationInput | Prisma.GroupItemOrderByWithRelationInput[]
+  cursor?: Prisma.GroupItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GroupItemScalarFieldEnum | Prisma.GroupItemScalarFieldEnum[]
+}
+
+/**
  * GroupList.listCategories
  */
 export type GroupList$listCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2186,6 +2490,30 @@ export type GroupList$connectedChallengesArgs<ExtArgs extends runtime.Types.Exte
   take?: number
   skip?: number
   distinct?: Prisma.GroupChallengeScalarFieldEnum | Prisma.GroupChallengeScalarFieldEnum[]
+}
+
+/**
+ * GroupList.notifications
+ */
+export type GroupList$notificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude<ExtArgs> | null
+  where?: Prisma.NotificationWhereInput
+  orderBy?: Prisma.NotificationOrderByWithRelationInput | Prisma.NotificationOrderByWithRelationInput[]
+  cursor?: Prisma.NotificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
 }
 
 /**

@@ -14,6 +14,9 @@ export const MY_NOTIFICATIONS: DocumentNode = parse(`
         username
         avatarUrl
       }
+      groupId
+      groupListId
+      groupName
       createdAt
     }
   }

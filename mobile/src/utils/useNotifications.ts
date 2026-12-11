@@ -10,6 +10,7 @@ export type NotificationType =
   | 'CHALLENGE_FAILED'
   | 'FRIENDSHIP'
   | 'GROUP_AUTOCONTRIBUTOR'
+  | 'GROUP_DRAW_ACCEPTED'
   | 'SYSTEM';
 
 interface NotificationSender {
@@ -25,6 +26,9 @@ export interface AppNotification {
   notificationType: NotificationType;
   markedAsRead: boolean;
   sender: NotificationSender | null;
+  groupId: string | null;
+  groupListId: string | null;
+  groupName: string | null;
   timeLabel: string;
   createdAt: string;
 }
@@ -36,6 +40,9 @@ interface RawNotification {
   notificationType: NotificationType;
   markedAsRead: boolean;
   sender: NotificationSender | null;
+  groupId: string | null;
+  groupListId: string | null;
+  groupName: string | null;
   createdAt: string;
 }
 
@@ -65,6 +72,9 @@ export function useNotifications() {
     notificationType: n.notificationType,
     markedAsRead: n.markedAsRead,
     sender: n.sender,
+    groupId: n.groupId,
+    groupListId: n.groupListId,
+    groupName: n.groupName,
     timeLabel: formatTimeLabel(n.createdAt),
     createdAt: n.createdAt,
   }));

@@ -1,6 +1,8 @@
 import { GraphQLError } from 'graphql';
 import { builder, prisma } from '../../builder';
 import { StatusCompletionEnum } from '../../enum';
+import { cleanupOrphanedGroupItemLinks } from '../group/groupItemCleanup';
+import { linkOrCreateGroupItem } from '../group/groupItemMergeHook';
 import { getActiveMembership } from '../membership/limitations';
 import './index';
 
@@ -93,12 +95,31 @@ builder.mutationField('addItemToList', (t) =>
         update: {},
       });
 
-      return prisma.list_UserItem.upsert({
+      const listUserItem = await prisma.list_UserItem.upsert({
         ...query,
         where: { listId_userItemId: { listId, userItemId: userItem.id } },
         create: { listId, userItemId: userItem.id },
         update: {},
       });
+
+      // hook di merge/dedup (punto 6.b del piano): se la lista è già condivisa in una o più
+      // GroupList, l'item appena aggiunto entra subito nel pool di gruppo, non solo all'importazione
+      if (!userItem.isHidden) {
+        const sharedGroupLists = await prisma.groupList.findMany({
+          where: { memberLists: { some: { id: listId } } },
+          select: { id: true },
+        });
+        for (const groupList of sharedGroupLists) {
+          await linkOrCreateGroupItem(groupList.id, {
+            id: userItem.id,
+            name: userItem.name,
+            categoryId: userItem.categoryId,
+            userId: userItem.userId,
+          });
+        }
+      }
+
+      return listUserItem;
     },
   }),
 );
@@ -168,19 +189,27 @@ builder.mutationField('updateUserItem', (t) =>
         });
         validTagIds = tags.map((tag) => tag.id);
       }
-      return prisma.user_Item.update({
-        ...query,
-        where: { id: String(id) },
-        data: {
-          ...(input.name != null && { name: nextName }),
-          ...(input.categoryId != null && { categoryId: nextCategoryId }),
-          ...(input.description !== undefined && { description: input.description }),
-          ...(input.note !== undefined && { note: input.note }),
-          ...(input.status != null && { status: input.status }),
-          ...(input.isHidden != null && { isHidden: input.isHidden }),
-          ...(validTagIds && { tags: { set: validTagIds.map((tagId) => ({ id: tagId })) } }),
-        },
-      });
+      const updateData = {
+        ...(input.name != null && { name: nextName }),
+        ...(input.categoryId != null && { categoryId: nextCategoryId }),
+        ...(input.description !== undefined && { description: input.description }),
+        ...(input.note !== undefined && { note: input.note }),
+        ...(input.status != null && { status: input.status }),
+        ...(input.isHidden != null && { isHidden: input.isHidden }),
+        ...(validTagIds && { tags: { set: validTagIds.map((tagId) => ({ id: tagId })) } }),
+      };
+
+      // punto 7 del piano: nascondere un item già agganciato a GroupItem lo bloccherebbe (relinkUserItem
+      // e deleteGroupItem rifiutano se isHidden/se ha link) — si scollega da tutte le GroupList prima
+      if (input.isHidden === true) {
+        const [, updated] = await prisma.$transaction([
+          prisma.groupItem_UserItem.deleteMany({ where: { userItemId: userItem.id } }),
+          prisma.user_Item.update({ ...query, where: { id: String(id) }, data: updateData }),
+        ]);
+        return updated;
+      }
+
+      return prisma.user_Item.update({ ...query, where: { id: String(id) }, data: updateData });
     },
   }),
 );
@@ -193,11 +222,23 @@ builder.mutationField('removeItemFromList', (t) =>
       // il join deve appartenere a una lista dell'utente
       const join = await prisma.list_UserItem.findFirst({
         where: { id: String(id), list: { userId: ctx.userId } },
+        select: { listId: true, userItemId: true },
       });
       if (!join) {
         throw new GraphQLError('Elemento non trovato.', { extensions: { code: 'NOT_FOUND' } });
       }
+
+      // GroupList in cui la lista è condivisa, prima di toglierla: può essere più di una (punto 5.c)
+      const sharedGroupLists = await prisma.groupList.findMany({
+        where: { memberLists: { some: { id: join.listId } } },
+        select: { id: true },
+      });
+
       await prisma.list_UserItem.delete({ where: { id: String(id) } });
+
+      for (const groupList of sharedGroupLists) {
+        await cleanupOrphanedGroupItemLinks(groupList.id, [join.userItemId]);
+      }
       return true;
     },
   }),

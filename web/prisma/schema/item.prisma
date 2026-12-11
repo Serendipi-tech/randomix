@@ -66,6 +66,7 @@ model User_Item {
 
     tags  Tag[] // tags personali dell'utente per l'item
     lists List_UserItem[] // liste in cui l'utente ha inserito l'item
+    groupItemLinks GroupItem_UserItem[] // join esplicito verso il pool di gruppo, vedi group.prisma
 
     isHidden Boolean @default(false) // nasconde l'elemento agli amici > PREMIUM
 

@@ -38,6 +38,16 @@ export type Group_User = Prisma.Group_UserModel
  */
 export type GroupList = Prisma.GroupListModel
 /**
+ * Model GroupItem
+ * 
+ */
+export type GroupItem = Prisma.GroupItemModel
+/**
+ * Model GroupItem_UserItem
+ * 
+ */
+export type GroupItem_UserItem = Prisma.GroupItem_UserItemModel
+/**
  * Model GroupChallenge
  * 
  */

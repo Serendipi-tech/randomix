@@ -119,26 +119,101 @@ export const REMOVE_LIST_FROM_GROUP_LIST: DocumentNode = parse(`
   }
 `);
 
-// Disabilitato insieme a Item lato server (drawFromGroupList/acceptGroupDraw commentati in
-// group.mutations.ts): pescavano da un catalogo condiviso tra i membri, concetto che non esiste
-// più con item personali.
-// export const DRAW_FROM_GROUP_LIST: DocumentNode = parse(`
-//   mutation DrawFromGroupList($groupListId: ID!, $previousItemId: ID) {
-//     drawFromGroupList(groupListId: $groupListId, previousItemId: $previousItemId) {
-//       id
-//       name
-//       description
-//       imageUrl
-//       category
-//     }
-//   }
-// `);
-//
-// export const ACCEPT_GROUP_DRAW: DocumentNode = parse(`
-//   mutation AcceptGroupDraw($groupListId: ID!, $itemId: ID!) {
-//     acceptGroupDraw(groupListId: $groupListId, itemId: $itemId)
-//   }
-// `);
+export const CREATE_GROUP_ITEM: DocumentNode = parse(`
+  mutation CreateGroupItem($groupListId: ID!, $name: String!, $categoryId: ID!, $description: String) {
+    createGroupItem(groupListId: $groupListId, name: $name, categoryId: $categoryId, description: $description) {
+      id
+      name
+      description
+      category {
+        id
+        name
+        nameEn
+        icon
+      }
+      userItemLinks {
+        userItemId
+        name
+        owner {
+          id
+          username
+          avatarUrl
+        }
+      }
+    }
+  }
+`);
+
+export const DELETE_GROUP_ITEM: DocumentNode = parse(`
+  mutation DeleteGroupItem($groupItemId: ID!) {
+    deleteGroupItem(groupItemId: $groupItemId)
+  }
+`);
+
+export const RELINK_USER_ITEM: DocumentNode = parse(`
+  mutation RelinkUserItem($userItemId: ID!, $groupListId: ID!, $targetGroupItemId: ID) {
+    relinkUserItem(userItemId: $userItemId, groupListId: $groupListId, targetGroupItemId: $targetGroupItemId) {
+      id
+      name
+      description
+      category {
+        id
+        name
+        nameEn
+        icon
+      }
+      userItemLinks {
+        userItemId
+        name
+        owner {
+          id
+          username
+          avatarUrl
+        }
+      }
+    }
+  }
+`);
+
+export const DRAW_FROM_GROUP_LIST: DocumentNode = parse(`
+  mutation DrawFromGroupList($groupListId: ID!, $previousEntryId: ID) {
+    drawFromGroupList(groupListId: $groupListId, previousEntryId: $previousEntryId) {
+      id
+      name
+      description
+      category {
+        id
+        name
+        nameEn
+        icon
+      }
+      userItemLinks {
+        userItemId
+        name
+        owner {
+          id
+          username
+          avatarUrl
+        }
+      }
+      count
+      skippedCount
+      acceptedCount
+      lastAcceptedAt
+      lastAcceptedBy {
+        id
+        username
+        avatarUrl
+      }
+    }
+  }
+`);
+
+export const ACCEPT_GROUP_DRAW: DocumentNode = parse(`
+  mutation AcceptGroupDraw($groupItemId: ID!) {
+    acceptGroupDraw(groupItemId: $groupItemId)
+  }
+`);
 
 export const DISMISS_GROUP_INVITE: DocumentNode = parse(`
   mutation DismissGroupInvite($notificationId: ID!) {

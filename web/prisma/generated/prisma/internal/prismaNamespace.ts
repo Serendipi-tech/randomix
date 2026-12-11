@@ -388,6 +388,8 @@ export const ModelName = {
   Group: 'Group',
   Group_User: 'Group_User',
   GroupList: 'GroupList',
+  GroupItem: 'GroupItem',
+  GroupItem_UserItem: 'GroupItem_UserItem',
   GroupChallenge: 'GroupChallenge',
   GroupUser_Challenge: 'GroupUser_Challenge',
   User_Item: 'User_Item',
@@ -420,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "category" | "group" | "group_User" | "groupList" | "groupChallenge" | "groupUser_Challenge" | "user_Item" | "list" | "list_UserItem" | "listCategory" | "membership" | "notification" | "payment" | "rateLimitHit" | "rating" | "report" | "subscription" | "tag" | "user" | "friendship" | "userFeedback"
+    modelProps: "category" | "group" | "group_User" | "groupList" | "groupItem" | "groupItem_UserItem" | "groupChallenge" | "groupUser_Challenge" | "user_Item" | "list" | "list_UserItem" | "listCategory" | "membership" | "notification" | "payment" | "rateLimitHit" | "rating" | "report" | "subscription" | "tag" | "user" | "friendship" | "userFeedback"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -717,6 +719,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.GroupListCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.GroupListCountAggregateOutputType> | number
+        }
+      }
+    }
+    GroupItem: {
+      payload: Prisma.$GroupItemPayload<ExtArgs>
+      fields: Prisma.GroupItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GroupItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GroupItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItemPayload>
+        }
+        findFirst: {
+          args: Prisma.GroupItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GroupItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItemPayload>
+        }
+        findMany: {
+          args: Prisma.GroupItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItemPayload>[]
+        }
+        create: {
+          args: Prisma.GroupItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItemPayload>
+        }
+        createMany: {
+          args: Prisma.GroupItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GroupItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItemPayload>[]
+        }
+        delete: {
+          args: Prisma.GroupItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItemPayload>
+        }
+        update: {
+          args: Prisma.GroupItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.GroupItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GroupItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GroupItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.GroupItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItemPayload>
+        }
+        aggregate: {
+          args: Prisma.GroupItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGroupItem>
+        }
+        groupBy: {
+          args: Prisma.GroupItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GroupItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GroupItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GroupItemCountAggregateOutputType> | number
+        }
+      }
+    }
+    GroupItem_UserItem: {
+      payload: Prisma.$GroupItem_UserItemPayload<ExtArgs>
+      fields: Prisma.GroupItem_UserItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GroupItem_UserItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItem_UserItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GroupItem_UserItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItem_UserItemPayload>
+        }
+        findFirst: {
+          args: Prisma.GroupItem_UserItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItem_UserItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GroupItem_UserItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItem_UserItemPayload>
+        }
+        findMany: {
+          args: Prisma.GroupItem_UserItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItem_UserItemPayload>[]
+        }
+        create: {
+          args: Prisma.GroupItem_UserItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItem_UserItemPayload>
+        }
+        createMany: {
+          args: Prisma.GroupItem_UserItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GroupItem_UserItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItem_UserItemPayload>[]
+        }
+        delete: {
+          args: Prisma.GroupItem_UserItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItem_UserItemPayload>
+        }
+        update: {
+          args: Prisma.GroupItem_UserItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItem_UserItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.GroupItem_UserItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GroupItem_UserItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GroupItem_UserItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItem_UserItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.GroupItem_UserItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GroupItem_UserItemPayload>
+        }
+        aggregate: {
+          args: Prisma.GroupItem_UserItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGroupItem_UserItem>
+        }
+        groupBy: {
+          args: Prisma.GroupItem_UserItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GroupItem_UserItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GroupItem_UserItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GroupItem_UserItemCountAggregateOutputType> | number
         }
       }
     }
@@ -2071,6 +2221,36 @@ export const GroupListScalarFieldEnum = {
 export type GroupListScalarFieldEnum = (typeof GroupListScalarFieldEnum)[keyof typeof GroupListScalarFieldEnum]
 
 
+export const GroupItemScalarFieldEnum = {
+  id: 'id',
+  groupListId: 'groupListId',
+  creatorId: 'creatorId',
+  name: 'name',
+  description: 'description',
+  categoryId: 'categoryId',
+  count: 'count',
+  skippedCount: 'skippedCount',
+  acceptedCount: 'acceptedCount',
+  lastAcceptedAt: 'lastAcceptedAt',
+  lastAcceptedById: 'lastAcceptedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GroupItemScalarFieldEnum = (typeof GroupItemScalarFieldEnum)[keyof typeof GroupItemScalarFieldEnum]
+
+
+export const GroupItem_UserItemScalarFieldEnum = {
+  id: 'id',
+  groupItemId: 'groupItemId',
+  groupListId: 'groupListId',
+  userItemId: 'userItemId',
+  createdAt: 'createdAt'
+} as const
+
+export type GroupItem_UserItemScalarFieldEnum = (typeof GroupItem_UserItemScalarFieldEnum)[keyof typeof GroupItem_UserItemScalarFieldEnum]
+
+
 export const GroupChallengeScalarFieldEnum = {
   id: 'id',
   groupId: 'groupId',
@@ -2188,6 +2368,7 @@ export const NotificationScalarFieldEnum = {
   senderId: 'senderId',
   receiverId: 'receiverId',
   groupId: 'groupId',
+  groupListId: 'groupListId',
   challengeId: 'challengeId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -2442,20 +2623,6 @@ export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
- * Reference to a field of type 'STATUS_CHALLENGE'
- */
-export type EnumSTATUS_CHALLENGEFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'STATUS_CHALLENGE'>
-    
-
-
-/**
- * Reference to a field of type 'STATUS_CHALLENGE[]'
- */
-export type ListEnumSTATUS_CHALLENGEFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'STATUS_CHALLENGE[]'>
-    
-
-
-/**
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -2466,6 +2633,20 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'STATUS_CHALLENGE'
+ */
+export type EnumSTATUS_CHALLENGEFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'STATUS_CHALLENGE'>
+    
+
+
+/**
+ * Reference to a field of type 'STATUS_CHALLENGE[]'
+ */
+export type ListEnumSTATUS_CHALLENGEFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'STATUS_CHALLENGE[]'>
     
 
 
@@ -2778,6 +2959,8 @@ export type GlobalOmitConfig = {
   group?: Prisma.GroupOmit
   group_User?: Prisma.Group_UserOmit
   groupList?: Prisma.GroupListOmit
+  groupItem?: Prisma.GroupItemOmit
+  groupItem_UserItem?: Prisma.GroupItem_UserItemOmit
   groupChallenge?: Prisma.GroupChallengeOmit
   groupUser_Challenge?: Prisma.GroupUser_ChallengeOmit
   user_Item?: Prisma.User_ItemOmit

@@ -755,14 +755,6 @@ export type EnumSTATUS_CHALLENGEFieldUpdateOperationsInput = {
   set?: $Enums.STATUS_CHALLENGE
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type EnumCHALLENGE_TIMEFRAMEFieldUpdateOperationsInput = {
   set?: $Enums.CHALLENGE_TIMEFRAME
 }

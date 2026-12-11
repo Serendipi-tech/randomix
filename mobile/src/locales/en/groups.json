@@ -69,6 +69,30 @@
     "draw": "Draw",
     "regenerate": "Again",
     "accept": "Accept",
-    "emptyItems": "No items available to draw"
+    "accepted": "Accepted!",
+    "backToList": "Back to list",
+    "emptyItems": "No items available to draw",
+    "lastAcceptedTitle": "Last accepted",
+    "lastAcceptedBy": "by {{username}}",
+    "items": "Group items",
+    "noItems": "No items yet",
+    "itemLinkedCount_one": "from {{count}} member",
+    "itemLinkedCount_other": "from {{count}} members",
+    "newItem": {
+      "namePlaceholder": "Item name",
+      "categoryPlaceholder": "Category",
+      "submit": "Create item",
+      "cancel": "Cancel",
+      "missing": "Name and category are required"
+    },
+    "itemDetail": {
+      "delete": "Delete item",
+      "deleteConfirmTitle": "Delete item",
+      "deleteConfirmMessage": "This item has no linked members and will be removed.",
+      "deleteBlocked": "Split off the linked members before deleting this item.",
+      "split": "Split off",
+      "moveTo": "Move to another item…",
+      "noOtherItems": "No other items in this category"
+    }
   }
 }

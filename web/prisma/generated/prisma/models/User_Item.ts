@@ -232,6 +232,7 @@ export type User_ItemWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"User_Item"> | Date | string
   tags?: Prisma.TagListRelationFilter
   lists?: Prisma.List_UserItemListRelationFilter
+  groupItemLinks?: Prisma.GroupItem_UserItemListRelationFilter
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
   usedInChallenge?: Prisma.GroupUser_ChallengeListRelationFilter
   ratings?: Prisma.RatingListRelationFilter
@@ -252,6 +253,7 @@ export type User_ItemOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   tags?: Prisma.TagOrderByRelationAggregateInput
   lists?: Prisma.List_UserItemOrderByRelationAggregateInput
+  groupItemLinks?: Prisma.GroupItem_UserItemOrderByRelationAggregateInput
   category?: Prisma.CategoryOrderByWithRelationInput
   usedInChallenge?: Prisma.GroupUser_ChallengeOrderByRelationAggregateInput
   ratings?: Prisma.RatingOrderByRelationAggregateInput
@@ -276,6 +278,7 @@ export type User_ItemWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"User_Item"> | Date | string
   tags?: Prisma.TagListRelationFilter
   lists?: Prisma.List_UserItemListRelationFilter
+  groupItemLinks?: Prisma.GroupItem_UserItemListRelationFilter
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
   usedInChallenge?: Prisma.GroupUser_ChallengeListRelationFilter
   ratings?: Prisma.RatingListRelationFilter
@@ -328,6 +331,7 @@ export type User_ItemCreateInput = {
   updatedAt?: Date | string
   tags?: Prisma.TagCreateNestedManyWithoutUseItemsInput
   lists?: Prisma.List_UserItemCreateNestedManyWithoutUserItemInput
+  groupItemLinks?: Prisma.GroupItem_UserItemCreateNestedManyWithoutUserItemInput
   category: Prisma.CategoryCreateNestedOneWithoutItemsInput
   usedInChallenge?: Prisma.GroupUser_ChallengeCreateNestedManyWithoutItemsForChallengeInput
   ratings?: Prisma.RatingCreateNestedManyWithoutUserItemInput
@@ -348,6 +352,7 @@ export type User_ItemUncheckedCreateInput = {
   updatedAt?: Date | string
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUseItemsInput
   lists?: Prisma.List_UserItemUncheckedCreateNestedManyWithoutUserItemInput
+  groupItemLinks?: Prisma.GroupItem_UserItemUncheckedCreateNestedManyWithoutUserItemInput
   usedInChallenge?: Prisma.GroupUser_ChallengeUncheckedCreateNestedManyWithoutItemsForChallengeInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutUserItemInput
 }
@@ -364,6 +369,7 @@ export type User_ItemUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tags?: Prisma.TagUpdateManyWithoutUseItemsNestedInput
   lists?: Prisma.List_UserItemUpdateManyWithoutUserItemNestedInput
+  groupItemLinks?: Prisma.GroupItem_UserItemUpdateManyWithoutUserItemNestedInput
   category?: Prisma.CategoryUpdateOneRequiredWithoutItemsNestedInput
   usedInChallenge?: Prisma.GroupUser_ChallengeUpdateManyWithoutItemsForChallengeNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutUserItemNestedInput
@@ -384,6 +390,7 @@ export type User_ItemUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tags?: Prisma.TagUncheckedUpdateManyWithoutUseItemsNestedInput
   lists?: Prisma.List_UserItemUncheckedUpdateManyWithoutUserItemNestedInput
+  groupItemLinks?: Prisma.GroupItem_UserItemUncheckedUpdateManyWithoutUserItemNestedInput
   usedInChallenge?: Prisma.GroupUser_ChallengeUncheckedUpdateManyWithoutItemsForChallengeNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutUserItemNestedInput
 }
@@ -438,6 +445,11 @@ export type User_ItemOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type User_ItemScalarRelationFilter = {
+  is?: Prisma.User_ItemWhereInput
+  isNot?: Prisma.User_ItemWhereInput
+}
+
 export type User_ItemUserIdNameCategoryIdCompoundUniqueInput = {
   userId: string
   name: string
@@ -486,11 +498,6 @@ export type User_ItemMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type User_ItemScalarRelationFilter = {
-  is?: Prisma.User_ItemWhereInput
-  isNot?: Prisma.User_ItemWhereInput
-}
-
 export type User_ItemCreateNestedManyWithoutCategoryInput = {
   create?: Prisma.XOR<Prisma.User_ItemCreateWithoutCategoryInput, Prisma.User_ItemUncheckedCreateWithoutCategoryInput> | Prisma.User_ItemCreateWithoutCategoryInput[] | Prisma.User_ItemUncheckedCreateWithoutCategoryInput[]
   connectOrCreate?: Prisma.User_ItemCreateOrConnectWithoutCategoryInput | Prisma.User_ItemCreateOrConnectWithoutCategoryInput[]
@@ -531,6 +538,20 @@ export type User_ItemUncheckedUpdateManyWithoutCategoryNestedInput = {
   update?: Prisma.User_ItemUpdateWithWhereUniqueWithoutCategoryInput | Prisma.User_ItemUpdateWithWhereUniqueWithoutCategoryInput[]
   updateMany?: Prisma.User_ItemUpdateManyWithWhereWithoutCategoryInput | Prisma.User_ItemUpdateManyWithWhereWithoutCategoryInput[]
   deleteMany?: Prisma.User_ItemScalarWhereInput | Prisma.User_ItemScalarWhereInput[]
+}
+
+export type User_ItemCreateNestedOneWithoutGroupItemLinksInput = {
+  create?: Prisma.XOR<Prisma.User_ItemCreateWithoutGroupItemLinksInput, Prisma.User_ItemUncheckedCreateWithoutGroupItemLinksInput>
+  connectOrCreate?: Prisma.User_ItemCreateOrConnectWithoutGroupItemLinksInput
+  connect?: Prisma.User_ItemWhereUniqueInput
+}
+
+export type User_ItemUpdateOneRequiredWithoutGroupItemLinksNestedInput = {
+  create?: Prisma.XOR<Prisma.User_ItemCreateWithoutGroupItemLinksInput, Prisma.User_ItemUncheckedCreateWithoutGroupItemLinksInput>
+  connectOrCreate?: Prisma.User_ItemCreateOrConnectWithoutGroupItemLinksInput
+  upsert?: Prisma.User_ItemUpsertWithoutGroupItemLinksInput
+  connect?: Prisma.User_ItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.User_ItemUpdateToOneWithWhereWithoutGroupItemLinksInput, Prisma.User_ItemUpdateWithoutGroupItemLinksInput>, Prisma.User_ItemUncheckedUpdateWithoutGroupItemLinksInput>
 }
 
 export type User_ItemCreateNestedManyWithoutUsedInChallengeInput = {
@@ -695,6 +716,7 @@ export type User_ItemCreateWithoutCategoryInput = {
   updatedAt?: Date | string
   tags?: Prisma.TagCreateNestedManyWithoutUseItemsInput
   lists?: Prisma.List_UserItemCreateNestedManyWithoutUserItemInput
+  groupItemLinks?: Prisma.GroupItem_UserItemCreateNestedManyWithoutUserItemInput
   usedInChallenge?: Prisma.GroupUser_ChallengeCreateNestedManyWithoutItemsForChallengeInput
   ratings?: Prisma.RatingCreateNestedManyWithoutUserItemInput
   user: Prisma.UserCreateNestedOneWithoutUserItemsInput
@@ -713,6 +735,7 @@ export type User_ItemUncheckedCreateWithoutCategoryInput = {
   updatedAt?: Date | string
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUseItemsInput
   lists?: Prisma.List_UserItemUncheckedCreateNestedManyWithoutUserItemInput
+  groupItemLinks?: Prisma.GroupItem_UserItemUncheckedCreateNestedManyWithoutUserItemInput
   usedInChallenge?: Prisma.GroupUser_ChallengeUncheckedCreateNestedManyWithoutItemsForChallengeInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutUserItemInput
 }
@@ -760,6 +783,94 @@ export type User_ItemScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"User_Item"> | Date | string
 }
 
+export type User_ItemCreateWithoutGroupItemLinksInput = {
+  id?: string
+  name: string
+  description?: string | null
+  note?: string | null
+  status?: $Enums.STATUS_COMPLETION
+  completedAt?: Date | string | null
+  isHidden?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tags?: Prisma.TagCreateNestedManyWithoutUseItemsInput
+  lists?: Prisma.List_UserItemCreateNestedManyWithoutUserItemInput
+  category: Prisma.CategoryCreateNestedOneWithoutItemsInput
+  usedInChallenge?: Prisma.GroupUser_ChallengeCreateNestedManyWithoutItemsForChallengeInput
+  ratings?: Prisma.RatingCreateNestedManyWithoutUserItemInput
+  user: Prisma.UserCreateNestedOneWithoutUserItemsInput
+}
+
+export type User_ItemUncheckedCreateWithoutGroupItemLinksInput = {
+  id?: string
+  userId: string
+  name: string
+  description?: string | null
+  note?: string | null
+  status?: $Enums.STATUS_COMPLETION
+  completedAt?: Date | string | null
+  isHidden?: boolean
+  categoryId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutUseItemsInput
+  lists?: Prisma.List_UserItemUncheckedCreateNestedManyWithoutUserItemInput
+  usedInChallenge?: Prisma.GroupUser_ChallengeUncheckedCreateNestedManyWithoutItemsForChallengeInput
+  ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutUserItemInput
+}
+
+export type User_ItemCreateOrConnectWithoutGroupItemLinksInput = {
+  where: Prisma.User_ItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.User_ItemCreateWithoutGroupItemLinksInput, Prisma.User_ItemUncheckedCreateWithoutGroupItemLinksInput>
+}
+
+export type User_ItemUpsertWithoutGroupItemLinksInput = {
+  update: Prisma.XOR<Prisma.User_ItemUpdateWithoutGroupItemLinksInput, Prisma.User_ItemUncheckedUpdateWithoutGroupItemLinksInput>
+  create: Prisma.XOR<Prisma.User_ItemCreateWithoutGroupItemLinksInput, Prisma.User_ItemUncheckedCreateWithoutGroupItemLinksInput>
+  where?: Prisma.User_ItemWhereInput
+}
+
+export type User_ItemUpdateToOneWithWhereWithoutGroupItemLinksInput = {
+  where?: Prisma.User_ItemWhereInput
+  data: Prisma.XOR<Prisma.User_ItemUpdateWithoutGroupItemLinksInput, Prisma.User_ItemUncheckedUpdateWithoutGroupItemLinksInput>
+}
+
+export type User_ItemUpdateWithoutGroupItemLinksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumSTATUS_COMPLETIONFieldUpdateOperationsInput | $Enums.STATUS_COMPLETION
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tags?: Prisma.TagUpdateManyWithoutUseItemsNestedInput
+  lists?: Prisma.List_UserItemUpdateManyWithoutUserItemNestedInput
+  category?: Prisma.CategoryUpdateOneRequiredWithoutItemsNestedInput
+  usedInChallenge?: Prisma.GroupUser_ChallengeUpdateManyWithoutItemsForChallengeNestedInput
+  ratings?: Prisma.RatingUpdateManyWithoutUserItemNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutUserItemsNestedInput
+}
+
+export type User_ItemUncheckedUpdateWithoutGroupItemLinksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumSTATUS_COMPLETIONFieldUpdateOperationsInput | $Enums.STATUS_COMPLETION
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tags?: Prisma.TagUncheckedUpdateManyWithoutUseItemsNestedInput
+  lists?: Prisma.List_UserItemUncheckedUpdateManyWithoutUserItemNestedInput
+  usedInChallenge?: Prisma.GroupUser_ChallengeUncheckedUpdateManyWithoutItemsForChallengeNestedInput
+  ratings?: Prisma.RatingUncheckedUpdateManyWithoutUserItemNestedInput
+}
+
 export type User_ItemCreateWithoutUsedInChallengeInput = {
   id?: string
   name: string
@@ -772,6 +883,7 @@ export type User_ItemCreateWithoutUsedInChallengeInput = {
   updatedAt?: Date | string
   tags?: Prisma.TagCreateNestedManyWithoutUseItemsInput
   lists?: Prisma.List_UserItemCreateNestedManyWithoutUserItemInput
+  groupItemLinks?: Prisma.GroupItem_UserItemCreateNestedManyWithoutUserItemInput
   category: Prisma.CategoryCreateNestedOneWithoutItemsInput
   ratings?: Prisma.RatingCreateNestedManyWithoutUserItemInput
   user: Prisma.UserCreateNestedOneWithoutUserItemsInput
@@ -791,6 +903,7 @@ export type User_ItemUncheckedCreateWithoutUsedInChallengeInput = {
   updatedAt?: Date | string
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUseItemsInput
   lists?: Prisma.List_UserItemUncheckedCreateNestedManyWithoutUserItemInput
+  groupItemLinks?: Prisma.GroupItem_UserItemUncheckedCreateNestedManyWithoutUserItemInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutUserItemInput
 }
 
@@ -826,6 +939,7 @@ export type User_ItemCreateWithoutListsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   tags?: Prisma.TagCreateNestedManyWithoutUseItemsInput
+  groupItemLinks?: Prisma.GroupItem_UserItemCreateNestedManyWithoutUserItemInput
   category: Prisma.CategoryCreateNestedOneWithoutItemsInput
   usedInChallenge?: Prisma.GroupUser_ChallengeCreateNestedManyWithoutItemsForChallengeInput
   ratings?: Prisma.RatingCreateNestedManyWithoutUserItemInput
@@ -845,6 +959,7 @@ export type User_ItemUncheckedCreateWithoutListsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUseItemsInput
+  groupItemLinks?: Prisma.GroupItem_UserItemUncheckedCreateNestedManyWithoutUserItemInput
   usedInChallenge?: Prisma.GroupUser_ChallengeUncheckedCreateNestedManyWithoutItemsForChallengeInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutUserItemInput
 }
@@ -876,6 +991,7 @@ export type User_ItemUpdateWithoutListsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tags?: Prisma.TagUpdateManyWithoutUseItemsNestedInput
+  groupItemLinks?: Prisma.GroupItem_UserItemUpdateManyWithoutUserItemNestedInput
   category?: Prisma.CategoryUpdateOneRequiredWithoutItemsNestedInput
   usedInChallenge?: Prisma.GroupUser_ChallengeUpdateManyWithoutItemsForChallengeNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutUserItemNestedInput
@@ -895,6 +1011,7 @@ export type User_ItemUncheckedUpdateWithoutListsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tags?: Prisma.TagUncheckedUpdateManyWithoutUseItemsNestedInput
+  groupItemLinks?: Prisma.GroupItem_UserItemUncheckedUpdateManyWithoutUserItemNestedInput
   usedInChallenge?: Prisma.GroupUser_ChallengeUncheckedUpdateManyWithoutItemsForChallengeNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutUserItemNestedInput
 }
@@ -911,6 +1028,7 @@ export type User_ItemCreateWithoutRatingsInput = {
   updatedAt?: Date | string
   tags?: Prisma.TagCreateNestedManyWithoutUseItemsInput
   lists?: Prisma.List_UserItemCreateNestedManyWithoutUserItemInput
+  groupItemLinks?: Prisma.GroupItem_UserItemCreateNestedManyWithoutUserItemInput
   category: Prisma.CategoryCreateNestedOneWithoutItemsInput
   usedInChallenge?: Prisma.GroupUser_ChallengeCreateNestedManyWithoutItemsForChallengeInput
   user: Prisma.UserCreateNestedOneWithoutUserItemsInput
@@ -930,6 +1048,7 @@ export type User_ItemUncheckedCreateWithoutRatingsInput = {
   updatedAt?: Date | string
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUseItemsInput
   lists?: Prisma.List_UserItemUncheckedCreateNestedManyWithoutUserItemInput
+  groupItemLinks?: Prisma.GroupItem_UserItemUncheckedCreateNestedManyWithoutUserItemInput
   usedInChallenge?: Prisma.GroupUser_ChallengeUncheckedCreateNestedManyWithoutItemsForChallengeInput
 }
 
@@ -961,6 +1080,7 @@ export type User_ItemUpdateWithoutRatingsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tags?: Prisma.TagUpdateManyWithoutUseItemsNestedInput
   lists?: Prisma.List_UserItemUpdateManyWithoutUserItemNestedInput
+  groupItemLinks?: Prisma.GroupItem_UserItemUpdateManyWithoutUserItemNestedInput
   category?: Prisma.CategoryUpdateOneRequiredWithoutItemsNestedInput
   usedInChallenge?: Prisma.GroupUser_ChallengeUpdateManyWithoutItemsForChallengeNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutUserItemsNestedInput
@@ -980,6 +1100,7 @@ export type User_ItemUncheckedUpdateWithoutRatingsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tags?: Prisma.TagUncheckedUpdateManyWithoutUseItemsNestedInput
   lists?: Prisma.List_UserItemUncheckedUpdateManyWithoutUserItemNestedInput
+  groupItemLinks?: Prisma.GroupItem_UserItemUncheckedUpdateManyWithoutUserItemNestedInput
   usedInChallenge?: Prisma.GroupUser_ChallengeUncheckedUpdateManyWithoutItemsForChallengeNestedInput
 }
 
@@ -994,6 +1115,7 @@ export type User_ItemCreateWithoutTagsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lists?: Prisma.List_UserItemCreateNestedManyWithoutUserItemInput
+  groupItemLinks?: Prisma.GroupItem_UserItemCreateNestedManyWithoutUserItemInput
   category: Prisma.CategoryCreateNestedOneWithoutItemsInput
   usedInChallenge?: Prisma.GroupUser_ChallengeCreateNestedManyWithoutItemsForChallengeInput
   ratings?: Prisma.RatingCreateNestedManyWithoutUserItemInput
@@ -1013,6 +1135,7 @@ export type User_ItemUncheckedCreateWithoutTagsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lists?: Prisma.List_UserItemUncheckedCreateNestedManyWithoutUserItemInput
+  groupItemLinks?: Prisma.GroupItem_UserItemUncheckedCreateNestedManyWithoutUserItemInput
   usedInChallenge?: Prisma.GroupUser_ChallengeUncheckedCreateNestedManyWithoutItemsForChallengeInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutUserItemInput
 }
@@ -1050,6 +1173,7 @@ export type User_ItemCreateWithoutUserInput = {
   updatedAt?: Date | string
   tags?: Prisma.TagCreateNestedManyWithoutUseItemsInput
   lists?: Prisma.List_UserItemCreateNestedManyWithoutUserItemInput
+  groupItemLinks?: Prisma.GroupItem_UserItemCreateNestedManyWithoutUserItemInput
   category: Prisma.CategoryCreateNestedOneWithoutItemsInput
   usedInChallenge?: Prisma.GroupUser_ChallengeCreateNestedManyWithoutItemsForChallengeInput
   ratings?: Prisma.RatingCreateNestedManyWithoutUserItemInput
@@ -1068,6 +1192,7 @@ export type User_ItemUncheckedCreateWithoutUserInput = {
   updatedAt?: Date | string
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutUseItemsInput
   lists?: Prisma.List_UserItemUncheckedCreateNestedManyWithoutUserItemInput
+  groupItemLinks?: Prisma.GroupItem_UserItemUncheckedCreateNestedManyWithoutUserItemInput
   usedInChallenge?: Prisma.GroupUser_ChallengeUncheckedCreateNestedManyWithoutItemsForChallengeInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutUserItemInput
 }
@@ -1123,6 +1248,7 @@ export type User_ItemUpdateWithoutCategoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tags?: Prisma.TagUpdateManyWithoutUseItemsNestedInput
   lists?: Prisma.List_UserItemUpdateManyWithoutUserItemNestedInput
+  groupItemLinks?: Prisma.GroupItem_UserItemUpdateManyWithoutUserItemNestedInput
   usedInChallenge?: Prisma.GroupUser_ChallengeUpdateManyWithoutItemsForChallengeNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutUserItemNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutUserItemsNestedInput
@@ -1141,6 +1267,7 @@ export type User_ItemUncheckedUpdateWithoutCategoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tags?: Prisma.TagUncheckedUpdateManyWithoutUseItemsNestedInput
   lists?: Prisma.List_UserItemUncheckedUpdateManyWithoutUserItemNestedInput
+  groupItemLinks?: Prisma.GroupItem_UserItemUncheckedUpdateManyWithoutUserItemNestedInput
   usedInChallenge?: Prisma.GroupUser_ChallengeUncheckedUpdateManyWithoutItemsForChallengeNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutUserItemNestedInput
 }
@@ -1170,6 +1297,7 @@ export type User_ItemUpdateWithoutUsedInChallengeInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tags?: Prisma.TagUpdateManyWithoutUseItemsNestedInput
   lists?: Prisma.List_UserItemUpdateManyWithoutUserItemNestedInput
+  groupItemLinks?: Prisma.GroupItem_UserItemUpdateManyWithoutUserItemNestedInput
   category?: Prisma.CategoryUpdateOneRequiredWithoutItemsNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutUserItemNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutUserItemsNestedInput
@@ -1189,6 +1317,7 @@ export type User_ItemUncheckedUpdateWithoutUsedInChallengeInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tags?: Prisma.TagUncheckedUpdateManyWithoutUseItemsNestedInput
   lists?: Prisma.List_UserItemUncheckedUpdateManyWithoutUserItemNestedInput
+  groupItemLinks?: Prisma.GroupItem_UserItemUncheckedUpdateManyWithoutUserItemNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutUserItemNestedInput
 }
 
@@ -1217,6 +1346,7 @@ export type User_ItemUpdateWithoutTagsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lists?: Prisma.List_UserItemUpdateManyWithoutUserItemNestedInput
+  groupItemLinks?: Prisma.GroupItem_UserItemUpdateManyWithoutUserItemNestedInput
   category?: Prisma.CategoryUpdateOneRequiredWithoutItemsNestedInput
   usedInChallenge?: Prisma.GroupUser_ChallengeUpdateManyWithoutItemsForChallengeNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutUserItemNestedInput
@@ -1236,6 +1366,7 @@ export type User_ItemUncheckedUpdateWithoutTagsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lists?: Prisma.List_UserItemUncheckedUpdateManyWithoutUserItemNestedInput
+  groupItemLinks?: Prisma.GroupItem_UserItemUncheckedUpdateManyWithoutUserItemNestedInput
   usedInChallenge?: Prisma.GroupUser_ChallengeUncheckedUpdateManyWithoutItemsForChallengeNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutUserItemNestedInput
 }
@@ -1279,6 +1410,7 @@ export type User_ItemUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tags?: Prisma.TagUpdateManyWithoutUseItemsNestedInput
   lists?: Prisma.List_UserItemUpdateManyWithoutUserItemNestedInput
+  groupItemLinks?: Prisma.GroupItem_UserItemUpdateManyWithoutUserItemNestedInput
   category?: Prisma.CategoryUpdateOneRequiredWithoutItemsNestedInput
   usedInChallenge?: Prisma.GroupUser_ChallengeUpdateManyWithoutItemsForChallengeNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutUserItemNestedInput
@@ -1297,6 +1429,7 @@ export type User_ItemUncheckedUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tags?: Prisma.TagUncheckedUpdateManyWithoutUseItemsNestedInput
   lists?: Prisma.List_UserItemUncheckedUpdateManyWithoutUserItemNestedInput
+  groupItemLinks?: Prisma.GroupItem_UserItemUncheckedUpdateManyWithoutUserItemNestedInput
   usedInChallenge?: Prisma.GroupUser_ChallengeUncheckedUpdateManyWithoutItemsForChallengeNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutUserItemNestedInput
 }
@@ -1322,6 +1455,7 @@ export type User_ItemUncheckedUpdateManyWithoutUserInput = {
 export type User_ItemCountOutputType = {
   tags: number
   lists: number
+  groupItemLinks: number
   usedInChallenge: number
   ratings: number
 }
@@ -1329,6 +1463,7 @@ export type User_ItemCountOutputType = {
 export type User_ItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tags?: boolean | User_ItemCountOutputTypeCountTagsArgs
   lists?: boolean | User_ItemCountOutputTypeCountListsArgs
+  groupItemLinks?: boolean | User_ItemCountOutputTypeCountGroupItemLinksArgs
   usedInChallenge?: boolean | User_ItemCountOutputTypeCountUsedInChallengeArgs
   ratings?: boolean | User_ItemCountOutputTypeCountRatingsArgs
 }
@@ -1360,6 +1495,13 @@ export type User_ItemCountOutputTypeCountListsArgs<ExtArgs extends runtime.Types
 /**
  * User_ItemCountOutputType without action
  */
+export type User_ItemCountOutputTypeCountGroupItemLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GroupItem_UserItemWhereInput
+}
+
+/**
+ * User_ItemCountOutputType without action
+ */
 export type User_ItemCountOutputTypeCountUsedInChallengeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.GroupUser_ChallengeWhereInput
 }
@@ -1386,6 +1528,7 @@ export type User_ItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   updatedAt?: boolean
   tags?: boolean | Prisma.User_Item$tagsArgs<ExtArgs>
   lists?: boolean | Prisma.User_Item$listsArgs<ExtArgs>
+  groupItemLinks?: boolean | Prisma.User_Item$groupItemLinksArgs<ExtArgs>
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
   usedInChallenge?: boolean | Prisma.User_Item$usedInChallengeArgs<ExtArgs>
   ratings?: boolean | Prisma.User_Item$ratingsArgs<ExtArgs>
@@ -1443,6 +1586,7 @@ export type User_ItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type User_ItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tags?: boolean | Prisma.User_Item$tagsArgs<ExtArgs>
   lists?: boolean | Prisma.User_Item$listsArgs<ExtArgs>
+  groupItemLinks?: boolean | Prisma.User_Item$groupItemLinksArgs<ExtArgs>
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
   usedInChallenge?: boolean | Prisma.User_Item$usedInChallengeArgs<ExtArgs>
   ratings?: boolean | Prisma.User_Item$ratingsArgs<ExtArgs>
@@ -1463,6 +1607,7 @@ export type $User_ItemPayload<ExtArgs extends runtime.Types.Extensions.InternalA
   objects: {
     tags: Prisma.$TagPayload<ExtArgs>[]
     lists: Prisma.$List_UserItemPayload<ExtArgs>[]
+    groupItemLinks: Prisma.$GroupItem_UserItemPayload<ExtArgs>[]
     category: Prisma.$CategoryPayload<ExtArgs>
     usedInChallenge: Prisma.$GroupUser_ChallengePayload<ExtArgs>[]
     ratings: Prisma.$RatingPayload<ExtArgs>[]
@@ -1876,6 +2021,7 @@ export interface Prisma__User_ItemClient<T, Null = never, ExtArgs extends runtim
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tags<T extends Prisma.User_Item$tagsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User_Item$tagsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   lists<T extends Prisma.User_Item$listsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User_Item$listsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$List_UserItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  groupItemLinks<T extends Prisma.User_Item$groupItemLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User_Item$groupItemLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupItem_UserItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   category<T extends Prisma.CategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   usedInChallenge<T extends Prisma.User_Item$usedInChallengeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User_Item$usedInChallengeArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupUser_ChallengePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ratings<T extends Prisma.User_Item$ratingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User_Item$ratingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RatingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2366,6 +2512,30 @@ export type User_Item$listsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.List_UserItemScalarFieldEnum | Prisma.List_UserItemScalarFieldEnum[]
+}
+
+/**
+ * User_Item.groupItemLinks
+ */
+export type User_Item$groupItemLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GroupItem_UserItem
+   */
+  select?: Prisma.GroupItem_UserItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GroupItem_UserItem
+   */
+  omit?: Prisma.GroupItem_UserItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GroupItem_UserItemInclude<ExtArgs> | null
+  where?: Prisma.GroupItem_UserItemWhereInput
+  orderBy?: Prisma.GroupItem_UserItemOrderByWithRelationInput | Prisma.GroupItem_UserItemOrderByWithRelationInput[]
+  cursor?: Prisma.GroupItem_UserItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GroupItem_UserItemScalarFieldEnum | Prisma.GroupItem_UserItemScalarFieldEnum[]
 }
 
 /**

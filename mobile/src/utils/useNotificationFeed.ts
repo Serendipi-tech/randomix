@@ -179,6 +179,12 @@ export function useNotificationFeed() {
       title: notification.title,
       body: notification.body,
       notificationType: notification.notificationType,
+      // deep-link verso il gruppo: solo il sorteggio accettato lo popola, vedi
+      // docs/PLANES/gruppi-randomizzatore.md §D2
+      group:
+        notification.notificationType === 'GROUP_DRAW_ACCEPTED' && notification.groupId && notification.groupName
+          ? { id: notification.groupId, name: notification.groupName }
+          : undefined,
     }));
 
     const fromRequests: FeedItem[] = requests.map((request) => {
@@ -266,8 +272,10 @@ export function useNotificationFeed() {
       .filter((item, index, list) => list.findIndex((other) => other.id === item.id) === index)
       .filter((item) => {
         if (filter === 'all') return true;
-        if (filter === 'system') return item.kind === 'notification';
-        if (filter === 'groups') return item.kind.startsWith('groupInvite');
+        // il sorteggio di gruppo accettato è kind 'notification' ma vive nel tab "groups", non "system"
+        const isGroupDraw = item.kind === 'notification' && item.notificationType === 'GROUP_DRAW_ACCEPTED';
+        if (filter === 'system') return item.kind === 'notification' && !isGroupDraw;
+        if (filter === 'groups') return item.kind.startsWith('groupInvite') || isGroupDraw;
         return item.kind.startsWith('friendRequest');
       })
       .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());

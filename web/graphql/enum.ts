@@ -21,7 +21,7 @@ export const MembershipPlanEnum = builder.enumType('MEMBERSHIP_PLAN', {
 export const NotificationTypeEnum = builder.enumType('NOTIFICATION_TYPE', {
   values: [
     'CHALLENGE_NEW', 'CHALLENGE_COMPLETED', 'CHALLENGE_FAILED',
-    'FRIENDSHIP', 'GROUP_INVITE', 'GROUP_AUTOCONTRIBUTOR', 'SYSTEM',
+    'FRIENDSHIP', 'GROUP_INVITE', 'GROUP_AUTOCONTRIBUTOR', 'GROUP_DRAW_ACCEPTED', 'SYSTEM',
   ] as const,
 });
 
