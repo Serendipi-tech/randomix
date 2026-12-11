@@ -79,11 +79,18 @@
     "itemLinkedCount_one": "from {{count}} member",
     "itemLinkedCount_other": "from {{count}} members",
     "newItem": {
+      "name": "Name",
       "namePlaceholder": "Item name",
-      "categoryPlaceholder": "Category",
+      "category": "Category",
+      "categoryPlaceholder": "Choose a category",
+      "categorySearch": "Search category…",
+      "noCategories": "No categories available",
+      "description": "Description",
+      "descriptionPlaceholder": "Description (optional)",
       "submit": "Create item",
       "cancel": "Cancel",
-      "missing": "Name and category are required"
+      "missing": "Name and category are required",
+      "added": "Item added"
     },
     "itemDetail": {
       "delete": "Delete item",

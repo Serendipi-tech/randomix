@@ -149,24 +149,25 @@ a mano quando cambia uno stato) · l'elenco delle schede.
 | T47 | Pagina/flusso unico di modifica item | [`ItemCardDetails.tsx`](../mobile/src/components/organisms/ItemCardDetails.tsx) | Editing frammentato in micro-pencil separati, nessuna icona Pencil dedicata fra Tag e Trash | ✅ | 🟡 | 🟡 | 🟡 |
 | T48 | UI membership/upgrade deve usare l'accent Cyan | [`settings.tsx`](../mobile/src/app/(app)/settings.tsx) | La UI membership reale usa `primary`, non l'accent `colors.accent` già mockato in colors-showcase | ✅ | 🟢 | 🟢 | 🟢 |
 | T49 | Modalità "Carta Forbice Pietra" nel Randomizzatore | [`random.ts`](../mobile/src/utils/random.ts) | Il randomizzatore è ora tutto client-side (merge di una collega, 25/11/2026) — nessun backend da toccare | ✅ | 🟢 | 🟢 | 🟢 |
+| T50 | Token non valido non reindirizza al login | [`apollo.ts`](../mobile/src/lib/apollo.ts), [`_layout.tsx`](../mobile/src/app/_layout.tsx) | Una query che torna `UNAUTHENTICATED` non fa logout né redirect: l'utente resta bloccato in app con dati parziali | ⏳ | 🟡 | 🟡 | 🟡 |
 
 ---
 
 ### Riepilogo per stato
 
-Conteggio sui 49 task della tabella (aggiornato al 25/11/2026).
+Conteggio sui 50 task della tabella (aggiornato al 11/12/2026).
 
 | Stato | Task | Urgenza 🔴 · 🟡 · 🟢 | Quota |
 |---|---:|---|---:|
-| ✅ Fatti | 40 | 🔴 6 · 🟡 19 · 🟢 15 | 82% |
-| ⏳ Da fare | 0 | — | 0% |
+| ✅ Fatti | 40 | 🔴 6 · 🟡 19 · 🟢 15 | 80% |
+| ⏳ Da fare | 1 | 🔴 0 · 🟡 1 · 🟢 0 | 2% |
 | 🔄 In corso | 0 | — | 0% |
 | 🔍 Da valutare | 2 | 🔴 0 · 🟡 2 · 🟢 0 | 4% |
 | ⏸️ In attesa | 7 | 🔴 0 · 🟡 4 · 🟢 3 | 14% |
 | 🧩 Da completare | 0 | — | 0% |
 | 🧪 Da testare | 0 | — | 0% |
 | 🗑️ Rimossi | 0 | — | 0% |
-| **Totale** | **49** | 🔴 6 · 🟡 25 · 🟢 18 | 100% |
+| **Totale** | **50** | 🔴 6 · 🟡 26 · 🟢 18 | 100% |
 
 **✅ Fatti (40)**
 - Ondata 1 (23): T01, T02, T04, T05, T06, T07, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20,
@@ -176,6 +177,11 @@ Conteggio sui 49 task della tabella (aggiornato al 25/11/2026).
   delega, nessun agente lanciato).
 - Ondata 2 (16): T31, T32, T34, T35, T37, T39, T40, T41, T42, T43, T44, T45, T46, T47, T48, T49 — chiusi il
   25/11/2026, dettaglio pacchetti/foglie e commit in [`ONDATA-2.md`](ONDATA-2.md).
+
+**⏳ Da fare (1)**, per urgenza:
+- 🔴: —
+- 🟡: T50 (trovato l'11/12/2026 testando il sorteggio di gruppo)
+- 🟢: —
 
 **🔍 Da valutare (2)**, per urgenza:
 - 🔴: —
@@ -195,21 +201,21 @@ Conteggio sui 49 task della tabella (aggiornato al 25/11/2026).
 
 ### Riepilogo per urgenza e rischio
 
-Conteggio sui 49 task della tabella (aggiornato al 25/11/2026).
+Conteggio sui 50 task della tabella (aggiornato al 11/12/2026).
 
 | | 🔴 | 🟡 | 🟢 | Totale |
 |---|---|---|---|---|
-| **Urgenza** | 6 | 25 | 18 | 49 |
-| **Rischio** | 2 | 21 | 26 | 49 |
+| **Urgenza** | 6 | 26 | 18 | 50 |
+| **Rischio** | 2 | 22 | 26 | 50 |
 
 Incrocio urgenza × rischio (per l'urgenza 🔴 sono indicati anche gli id):
 
 | Urgenza \ Rischio | Rischio 🔴 | Rischio 🟡 | Rischio 🟢 | Totale |
 |---|---|---|---|---|
 | **Urgenza 🔴** | **0** (—) | **5** (T16, T18, T23, T24, T35) | **1** (T22) | **6** |
-| **Urgenza 🟡** | **2** | **14** | **9** | **25** |
+| **Urgenza 🟡** | **2** | **15** | **9** | **26** |
 | **Urgenza 🟢** | **0** | **2** | **16** | **18** |
-| **Totale** | **2** | **21** | **26** | **49** |
+| **Totale** | **2** | **22** | **26** | **50** |
 
 ---
 
@@ -932,3 +938,19 @@ Incrocio urgenza × rischio (per l'urgenza 🔴 sono indicati anche gli id):
   stessa struttura griglia→stage delle altre modalità.
   **Fatto quando**: dalla griglia del randomizzatore è selezionabile "Carta Forbice Pietra" e produce un
   risultato casuale fra le tre opzioni, calcolato sul device come le altre modalità.
+
+### T50
+- [ ] [FIX] Token non valido non reindirizza al login
+- 🏷️ Area: 🎨 UI/UX trasversale · 👤 Profilo e statistiche
+- ⏳ Da fare (trovato il 11/12/2026 testando il sorteggio di gruppo dopo un cambio di backend) · Urgenza 🟡 · Rischio 🟡 · Effort 🟡
+- [`apollo.ts`](../mobile/src/lib/apollo.ts) (nessun `errorLink`/`onError`), [`useAuth.ts`](../mobile/src/utils/useAuth.ts) (`logout()` esiste ma nessuno lo chiama fuori dal bottone impostazioni), [`_layout.tsx`](../mobile/src/app/_layout.tsx) (righe 37-50: il routing iniziale controlla solo che un token esista in `tokenStorage`, non che sia valido)
+- **Problema**: confermato sul codice — `apolloClient` (`apollo.ts`) non ha nessun error link globale; una
+  query che torna `UNAUTHENTICATED` resta un errore locale del singolo hook. Il routing iniziale in
+  `_layout.tsx` decide app vs. login solo dalla presenza del token in storage, senza validarlo contro il
+  backend. Risultato: un token non più valido (scaduto, o rifiutato perché generato da un altro ambiente)
+  lascia l'utente dentro l'app, con le schermate che restano vuote o bloccate sul caricamento invece di
+  riportarlo al login.
+  **Cosa fare**: `ErrorLink` di Apollo che intercetta `extensions.code === 'UNAUTHENTICATED'` su qualunque
+  risposta e chiama `logout()` (già esistente in `useAuth.ts`, già pulisce i token e fa `router.replace`).
+  **Fatto quando**: con un token non valido, la prima query che fallisce riporta l'utente alla schermata di
+  login, su qualunque schermata si trovi.

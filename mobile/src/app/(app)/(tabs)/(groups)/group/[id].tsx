@@ -11,6 +11,8 @@ import { RadialBackground } from '@/components/molecules/radial-background';
 import { Button } from '@/components/atoms/Button';
 import { Input } from '@/components/molecules/Input';
 import { PageHeader } from '@/components/molecules/PageHeader';
+import { SectionHeader } from '@/components/molecules/SectionHeader';
+import { EmptyState } from '@/components/molecules/EmptyState';
 import { CardShell } from '@/components/cards/CardShell';
 import { ColorPickerRow } from '@/components/atoms/color-picker-row';
 import { IconPickerRow } from '@/components/atoms/icon-picker-row';
@@ -168,9 +170,7 @@ export default function GroupDetailScreen() {
           ))}
         </View>
       ) : !group ? (
-        <View style={styles.empty}>
-          <Text style={[styles.emptyTitle, { color: colors.textColor }]}>{t('detail.error')}</Text>
-        </View>
+        <EmptyState title={t('detail.error')} />
       ) : (
         <ScrollView contentContainerStyle={[styles.content, { paddingBottom: listBottomPadding }]} showsVerticalScrollIndicator={false}>
           {group.description ? (
@@ -180,11 +180,9 @@ export default function GroupDetailScreen() {
           ) : null}
 
           {/* Liste del gruppo */}
-          <Text style={[styles.sectionTitle, { color: colors.textColor }]}>{t('detail.lists')}</Text>
+          <SectionHeader title={t('detail.lists')} />
           {group.groupLists.length === 0 ? (
-            <Text style={[styles.emptySection, { color: colors.textColor }]}>
-              {t('groupList.empty')}
-            </Text>
+            <EmptyState title={t('groupList.empty')} />
           ) : (
             group.groupLists.map((gl) => (
               <ListCard
@@ -213,7 +211,8 @@ export default function GroupDetailScreen() {
           {canManage && (
             <>
               {showCreateList ? (
-                <View style={[styles.createCard, { backgroundColor: colors.foreground }]}>
+                <CardShell backgroundColor={colors.foreground} radius={20} padding={16} borderWidth={0}>
+                  <View style={styles.createCardContent}>
                   <Input
                     placeholder={t('detail.newList.namePlaceholder')}
                     value={listName}
@@ -253,7 +252,8 @@ export default function GroupDetailScreen() {
                     }}
                     disabled={creatingList}
                   />
-                </View>
+                  </View>
+                </CardShell>
               ) : (
                 <Button
                   variant="secondary"
@@ -265,7 +265,7 @@ export default function GroupDetailScreen() {
           )}
 
           {/* Membri */}
-          <Text style={[styles.sectionTitle, { color: colors.textColor }]}>{t('detail.members')}</Text>
+          <SectionHeader title={t('detail.members')} />
           {group.members.map((member) => {
             const canRemove = canManage && member.userId !== myUserId && member.role !== 'OWNER';
             return (
@@ -290,9 +290,7 @@ export default function GroupDetailScreen() {
               {showInvite && (
                 <View style={styles.inviteList}>
                   {inviteRows.length === 0 ? (
-                    <Text style={[styles.emptySection, { color: colors.textColor }]}>
-                      {t('detail.noFriends')}
-                    </Text>
+                    <EmptyState title={t('detail.noFriends')} />
                   ) : (
                     inviteRows.map((row) => {
                       const isProcessing = processingId === row.userId;
@@ -407,20 +405,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     opacity: 0.7,
   },
-  sectionTitle: {
-    fontSize: 20,
-    fontWeight: '700',
-    paddingTop: Spacing.three,
-  },
-  emptySection: {
-    fontSize: 14,
-    opacity: 0.7,
-    textAlign: 'center',
-    paddingVertical: Spacing.two,
-  },
-  createCard: {
-    borderRadius: 20,
-    padding: 16,
+  createCardContent: {
     gap: 12,
   },
   pickerLabel: {
@@ -456,21 +441,11 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   inviteAction: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '700',
   },
   dangerZone: {
     marginTop: Spacing.four,
     gap: Spacing.two,
-  },
-  empty: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  emptyTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    textAlign: 'center',
   },
 });

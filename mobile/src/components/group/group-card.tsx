@@ -62,8 +62,8 @@ const styles = StyleSheet.create({
   info: { flex: 1, gap: 3 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   name: { flex: 1, fontWeight: '700', fontSize: 15 },
-  role: { fontSize: 11, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.5, opacity: 0.55 },
-  description: { fontSize: 13, opacity: 0.7 },
+  role: { fontSize: 12, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.5, opacity: 0.55 },
+  description: { fontSize: 14, opacity: 0.7 },
   meta: { fontSize: 12, opacity: 0.6 },
   arrow: {
     width: 28,

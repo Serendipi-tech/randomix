@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useDerivedValue, withTiming } from 'react-native-reanimated';
 import { ChevronDown, ChevronRight } from 'lucide-react-native';
@@ -18,6 +19,8 @@ type SectionHeaderProps = {
   onToggle?: () => void;
   /** Stato della sezione quando è richiudibile: ruota la freccia. */
   collapsed?: boolean;
+  /** Contenuto libero a destra (es. bottoni icona): sostituisce azione/toggle quando presente. */
+  trailing?: ReactNode;
 };
 
 const ACTION_ICON_SIZE = 16;
@@ -30,6 +33,7 @@ export function SectionHeader({
   count,
   onToggle,
   collapsed = false,
+  trailing,
 }: SectionHeaderProps) {
   const { colorScheme } = useAppTheme();
   const colors = Colors[colorScheme];
@@ -53,7 +57,9 @@ export function SectionHeader({
 
   return (
     <View style={styles.row}>
-      {onToggle ? (
+      {trailing ? (
+        heading
+      ) : onToggle ? (
         <Pressable onPress={onToggle} hitSlop={8} style={styles.toggleRow}>
           {heading}
           <Animated.View style={chevronStyle}>
@@ -63,7 +69,8 @@ export function SectionHeader({
       ) : (
         heading
       )}
-      {!onToggle && actionLabel && onActionPress && (
+      {trailing}
+      {!trailing && !onToggle && actionLabel && onActionPress && (
         <Pressable
           onPress={onActionPress}
           hitSlop={10}

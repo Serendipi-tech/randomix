@@ -3,16 +3,21 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Users } from 'lucide-react-native';
 import { Colors, Spacing } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useNavbarClearance } from '@/utils/useNavbarClearance';
+import { toRelativeTime } from '@/utils/relativeTime';
 import { RadialBackground } from '@/components/molecules/radial-background';
 import { PageHeader } from '@/components/molecules/PageHeader';
+import { SectionHeader } from '@/components/molecules/SectionHeader';
+import { EmptyState } from '@/components/molecules/EmptyState';
 import { Button } from '@/components/atoms/Button';
 import { Input } from '@/components/molecules/Input';
+import { CardShell } from '@/components/cards/CardShell';
+import { NotificationCard } from '@/components/cards/NotificationCard';
 import { ListCardSkeleton } from '@/components/atoms/list-card-skeleton';
 import { GroupCard } from '@/components/group/group-card';
-import { GroupInviteRow } from '@/components/group/group-invite-row';
 import { useMyGroups, useCreateGroup, type GroupSummary } from '@/utils/useGroups';
 import { useGroupInvites } from '@/utils/useGroupInvites';
 
@@ -24,6 +29,7 @@ const SKELETON_COUNT = 3;
 
 export default function GroupsScreen() {
   const { t } = useTranslation('groups');
+  const { t: tNotifications } = useTranslation('notifications');
   const colorScheme: 'light' | 'dark' = useColorScheme() === 'dark' ? 'dark' : 'light';
   const colors = Colors[colorScheme];
   const router = useRouter();
@@ -96,7 +102,8 @@ export default function GroupsScreen() {
         ListHeaderComponent={
           <View style={styles.header}>
             {showCreate && (
-              <View style={[styles.createCard, { backgroundColor: colors.foreground }]}>
+              <CardShell backgroundColor={colors.foreground} radius={20} padding={16} borderWidth={0}>
+                <View style={styles.createCardContent}>
                 <Input
                   placeholder={t('createModal.namePlaceholder')}
                   value={groupName}
@@ -127,7 +134,8 @@ export default function GroupsScreen() {
                   }}
                   disabled={creating}
                 />
-              </View>
+                </View>
+              </CardShell>
             )}
 
             {!showCreate && (
@@ -138,24 +146,29 @@ export default function GroupsScreen() {
             )}
 
             {invites.length > 0 && (
-              <>
-                <Text style={[styles.sectionTitle, { color: colors.textColor }]}>
-                  {t('invites.title')}
-                </Text>
-                {invites.map((invite) => (
-                  <GroupInviteRow
-                    key={invite.id}
-                    groupName={invite.groupName}
-                    senderUsername={invite.sender.username}
-                    fromLabel={t('invites.from')}
-                    acceptLabel={t('invites.accept')}
-                    rejectLabel={t('invites.reject')}
-                    disabled={answeringId === invite.id}
-                    onAccept={() => handleAnswer(invite.id, acceptInvite)}
-                    onReject={() => handleAnswer(invite.id, rejectInvite)}
-                  />
-                ))}
-              </>
+              <View style={styles.invitesSection}>
+                <SectionHeader title={t('invites.title')} />
+                {invites.map((invite) => {
+                  const relative = toRelativeTime(invite.createdAt);
+                  return (
+                    <NotificationCard
+                      key={invite.id}
+                      title={invite.groupName}
+                      body={t('invites.from', { sender: invite.sender.username })}
+                      timeLabel={tNotifications(`time.${relative.unit}`, { count: relative.value })}
+                      accentColor={colors.info}
+                      icon={Users}
+                      actions={{
+                        acceptLabel: t('invites.accept'),
+                        rejectLabel: t('invites.reject'),
+                        onAccept: () => handleAnswer(invite.id, acceptInvite),
+                        onReject: () => handleAnswer(invite.id, rejectInvite),
+                        disabled: answeringId === invite.id,
+                      }}
+                    />
+                  );
+                })}
+              </View>
             )}
 
             {showSkeleton &&
@@ -166,16 +179,10 @@ export default function GroupsScreen() {
         }
         ListEmptyComponent={
           showSkeleton ? null : (
-            <View style={styles.empty}>
-              <Text style={[styles.emptyTitle, { color: colors.textColor }]}>
-                {groupsError ? t('error') : t('empty.title')}
-              </Text>
-              {!groupsError && (
-                <Text style={[styles.emptySubtitle, { color: colors.disabled }]}>
-                  {t('empty.subtitle')}
-                </Text>
-              )}
-            </View>
+            <EmptyState
+              title={groupsError ? t('error') : t('empty.title')}
+              subtitle={groupsError ? undefined : t('empty.subtitle')}
+            />
           )
         }
       />
@@ -192,32 +199,13 @@ const styles = StyleSheet.create({
   header: {
     gap: Spacing.two + Spacing.one,
   },
-  sectionTitle: {
-    fontSize: 20,
-    fontWeight: '700',
-    paddingTop: Spacing.three,
+  invitesSection: {
+    gap: Spacing.two,
   },
-  createCard: {
-    borderRadius: 20,
-    padding: 16,
+  createCardContent: {
     gap: 12,
   },
   errorText: {
-    fontSize: 14,
-    textAlign: 'center',
-  },
-  empty: {
-    alignItems: 'center',
-    paddingTop: Spacing.four,
-    paddingHorizontal: Spacing.five,
-    gap: Spacing.two,
-  },
-  emptyTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    textAlign: 'center',
-  },
-  emptySubtitle: {
     fontSize: 14,
     textAlign: 'center',
   },

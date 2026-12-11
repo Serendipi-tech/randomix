@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { ChevronRight, Lock } from 'lucide-react-native';
@@ -27,11 +27,24 @@ type ListCardProps = {
   isHidden?: boolean;
   /** Se assente la card non è cliccabile (es. anteprima in sola lettura). */
   onPress?: () => void;
+  /** Sostituisce la freccia di navigazione a destra con un contenuto libero (es. un'azione):
+   *  il conteggio item resta comunque visibile. Default: freccia di navigazione. */
+  trailingAction?: ReactNode;
 };
 
 /** Card lista: emoji della lista (o icona di fallback) nello slot a sinistra su righe diagonali, senza riquadro di sfondo,
  *  gradient di sfondo transparent -> color, titolo/categoria e conteggio. Bordo colorato dal `color`; card interamente cliccabile. */
-export function ListCard({ title, category, icon: Icon, emoji, color, itemsCount, isHidden, onPress }: ListCardProps) {
+export function ListCard({
+  title,
+  category,
+  icon: Icon,
+  emoji,
+  color,
+  itemsCount,
+  isHidden,
+  onPress,
+  trailingAction,
+}: ListCardProps) {
   const { colorScheme } = useAppTheme();
   const colors = Colors[colorScheme];
 
@@ -98,9 +111,11 @@ export function ListCard({ title, category, icon: Icon, emoji, color, itemsCount
               <Text style={[styles.count, { color: colors.textColor }]}>
                 {itemsCount === 0 ? '0' : `${itemsCount}/${itemsCount}`}
               </Text>
-              <View style={[styles.arrow, { backgroundColor: colors.foreground }]}>
-                <ChevronRight size={18} color={color} strokeWidth={2.5} />
-              </View>
+              {trailingAction ?? (
+                <View style={[styles.arrow, { backgroundColor: colors.foreground }]}>
+                  <ChevronRight size={18} color={color} strokeWidth={2.5} />
+                </View>
+              )}
             </View>
           </View>
         </View>

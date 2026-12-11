@@ -24,6 +24,9 @@ type ItemCardProps = {
   imageUri?: string;
   rating?: number;
   tags?: ItemTag[];
+  /** Etichetta neutra accanto alla categoria (es. "collegato a 3"): alternativa a `status` quando
+   *  non c'è un concetto di stato personale, solo testo senza pallino colorato. */
+  badge?: string;
   /** Dati/azioni del bottomsheet di dettaglio: se presente, il tap sulla card lo apre SEMPRE. */
   detail?: Omit<ItemCardDetailsProps, 'visible' | 'onClose'>;
   /** Tap alternativo quando la card non ha un dettaglio (es. anteprima statica). */
@@ -56,6 +59,7 @@ export function ItemCard({
   imageUri,
   rating,
   tags,
+  badge,
   detail,
   onPress,
 }: ItemCardProps) {
@@ -89,6 +93,11 @@ export function ItemCard({
                 </View>
               )}
               {status && <StatusBadge label={status} color={statusColor ?? resolveStatusColor(status, colors)} />}
+              {!status && badge && (
+                <Text style={[styles.badge, { color: colors.textColor }]} numberOfLines={1}>
+                  {badge}
+                </Text>
+              )}
             </View>
 
             <View style={styles.titleWrap}>
@@ -171,6 +180,10 @@ const styles = StyleSheet.create({
     fontSize: 14,
     opacity: 0.7,
     flexShrink: 1,
+  },
+  badge: {
+    fontSize: 14,
+    opacity: 0.6,
   },
   titleWrap: {
     height: TITLE_HEIGHT,
